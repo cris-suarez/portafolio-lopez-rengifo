@@ -1,0 +1,58 @@
+{
+ "uncp": {
+  "file": "uncp.png",
+  "title": "File:Logo UNCP.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Universidad Nacional del Centro del Perú",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_UNCP.png"
+ },
+ "uncp-escudo": {
+  "file": "uncp-escudo.png",
+  "title": "File:Escudo UNCP.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Universidad Nacional del Centro del Perú",
+  "page": "https://commons.wikimedia.org/wiki/File:Escudo_UNCP.png"
+ },
+ "sineace": {
+  "file": "sineace.png",
+  "title": "File:Sineace - Logo.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Sistema Nacional de Evaluación, Acreditación y Certificación de la Calidad Educativa",
+  "page": "https://commons.wikimedia.org/wiki/File:Sineace_-_Logo.png"
+ },
+ "concytec": {
+  "file": "concytec.png",
+  "title": "File:Logo Concytec 2021.png",
+  "license": "CC BY-SA 2.0",
+  "artist": "Concytec 2024 - 2025",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_Concytec_2021.png"
+ },
+ "continental": {
+  "file": "continental.png",
+  "title": "File:Logo UContinental.png",
+  "license": "Public domain",
+  "artist": "Marcomogollon",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_UContinental.png"
+ },
+ "continental2": {
+  "file": "continental2.png",
+  "title": "File:Ucontinental-logotipo.png",
+  "license": "CC BY-SA 4.0",
+  "artist": "Universidad Continental",
+  "page": "https://commons.wikimedia.org/wiki/File:Ucontinental-logotipo.png"
+ },
+ "une": {
+  "file": "une.jpg",
+  "title": "File:Logo-UNE.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Universidad Nacional de Educación Enrique Guzmán y Valle",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo-UNE.jpg"
+ },
+ "ucv": {
+  "file": "ucv.png",
+  "title": "File:LogoUCV 2018.png",
+  "license": "Public domain",
+  "artist": "Universidad César Vallejo",
+  "page": "https://commons.wikimedia.org/wiki/File:LogoUCV_2018.png"
+ }
+}

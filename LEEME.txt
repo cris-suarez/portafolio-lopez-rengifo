@@ -1,0 +1,26 @@
+PORTAFOLIO DE CARLOS FERNANDO LÓPEZ RENGIFO — VERSIÓN LOCAL
+
+Cómo abrirlo
+  Haz doble clic en index.html. Se abre en el navegador; no necesita instalar nada.
+
+Qué hay en la carpeta
+  index.html         La página completa (diseño, lector tipo libro, buscador).
+  datos.js           Artículos, libros y proyectos (títulos, autores, resúmenes, orden de páginas).
+  assets/paginas/    Las 123 páginas de los 8 artículos, en imagen.
+  assets/libros/     Las 718 páginas de los 3 libros, en imagen.
+  assets/pdf/        Los PDF originales de 7 artículos y 3 libros.
+  assets/uncp/       Fotos de la UNCP de la portada (Wikimedia Commons, con sus créditos).
+  assets/logos/      Logos de las instituciones (Wikimedia Commons).
+
+Qué funciona aquí
+  La biblioteca, el lector a doble página, la búsqueda, los filtros por año,
+  copiar citas, abrir los PDF, la trayectoria y la formación.
+
+Qué solo funciona en la versión publicada en claude.ai
+  Comentar, agregar proyectos y subir la foto. Esas funciones guardan datos en
+  claude.ai, así que aquí aparecen solo para leer.
+  Versión publicada: https://claude.ai/artifact/Fv9U5aoMjM1akN6pnfxQ2G
+
+Para publicarlo en internet
+  Sube la carpeta completa (index.html, datos.js y assets) a cualquier hosting
+  estático, por ejemplo GitHub Pages, Netlify o Vercel.
