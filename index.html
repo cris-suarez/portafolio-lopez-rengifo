@@ -422,7 +422,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
         <div class="sec-head">
           <div class="eyebrow">Investigación aplicada</div>
           <h2>Proyectos de investigación</h2>
-          <p>Proyectos que dirigió como investigador principal en la UNCP. Puedes dejar tus comentarios en cada uno.</p>
+          <p>Proyectos que dirigió como investigador principal en la UNCP.</p>
         </div>
         <button id="toggle-form" type="button" hidden></button>
       </div>
@@ -585,7 +585,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
       <div class="wrap">
         <div class="rd-title"><b id="rd-title"></b><span id="rd-sub"></span></div>
         <div class="row" style="flex-wrap:nowrap">
-          <button class="btn sm soft" type="button" id="rd-info-btn" aria-expanded="false">Resumen y comentarios</button>
+          <button class="btn sm soft" type="button" id="rd-info-btn" aria-expanded="false">Resumen y cita</button>
           <button class="btn sm" type="button" id="rd-close">Cerrar</button>
         </div>
       </div>
@@ -875,8 +875,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
       el("div", {}, el("div", { class: "small", style: "margin-bottom:6px" }, "Cómo citar (APA)"), el("div", { class: "cite", text: c }),
         el("div", { class: "row", style: "margin-top:8px" },
           el("button", { type: "button", class: "btn sm soft", onclick: (e) => copyText(c, e.currentTarget) }, "Copiar cita"))),
-      el("h3", { text: "Comentarios" }),
-      thread(cur));
+      );
     if (fid) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
     fillPeople();
   }
@@ -1017,14 +1016,13 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
       links.length ? el("div", { class: "links" }, links) : null,
       el("div", { class: "small" }, p.author ? ["Agregado por ", el("span", { "data-uid": p.author }, "…")] : (p.role || "Investigador principal")),
       el("div", { class: "bar" },
-        el("button", { type: "button", class: "lb", "aria-expanded": String(open), onclick: () => { open ? expanded.delete(p.id) : expanded.add(p.id); renderProjects(); } },
-          open ? "Ocultar comentarios" : (cs.length ? `Ver ${cs.length} comentario${cs.length === 1 ? "" : "s"}` : "Comentar")),
+        el("span"),
         (!readOnly && db && (mine || canEdit)) ? el("button", { type: "button", class: "lb", onclick: () => { confirmDel = p.id; renderProjects(); } }, "Eliminar") : null),
       confirmDel === p.id ? el("div", { class: "confirm" },
         el("span", {}, "¿Eliminar el proyecto y sus comentarios?"),
         el("button", { type: "button", class: "btn sm danger", onclick: (e) => removeProject(p, e.currentTarget) }, "Eliminar"),
         el("button", { type: "button", class: "btn sm soft", onclick: () => { confirmDel = null; renderProjects(); } }, "Cancelar")) : null,
-      open ? thread(p) : null);
+      null);
   }
   function renderProjects() {
     const a = document.activeElement, fid = a && a.id;

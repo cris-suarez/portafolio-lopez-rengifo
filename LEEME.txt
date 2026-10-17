@@ -14,12 +14,7 @@ Qué hay en la carpeta
 
 Qué funciona aquí
   La biblioteca, el lector a doble página, la búsqueda, los filtros por año,
-  copiar citas, abrir los PDF, la trayectoria y la formación.
-
-Qué solo funciona en la versión publicada en claude.ai
-  Comentar, agregar proyectos y subir la foto. Esas funciones guardan datos en
-  claude.ai, así que aquí aparecen solo para leer.
-  Versión publicada: https://claude.ai/artifact/Fv9U5aoMjM1akN6pnfxQ2G
+  copiar citas, abrir los PDF, las tesis asesoradas, la trayectoria y la formación.
 
 Para publicarlo en internet
   Sube la carpeta completa (index.html, datos.js y assets) a cualquier hosting
