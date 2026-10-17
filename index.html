@@ -180,15 +180,15 @@ section + section { border-top: 1px solid var(--track); }
 .empty { border-radius: 24px; background: var(--panel); padding: 40px 24px; text-align: center; color: var(--grey); }
 
 /* Lector */
-dialog.reader { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--dim); color: var(--ink); }
+dialog.reader { width: 100vw; max-width: 100vw; overflow: hidden; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--dim); color: var(--ink); }
 dialog.reader::backdrop { background: transparent; }
-.rd { height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.rd { height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .rd-top, .rd-bottom { background: var(--bg); }
 .rd-top .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-block: 12px; }
 .rd-title { min-width: 0; }
 .rd-title b { display: block; font: 600 15px/1.3 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rd-title span { font-size: 12px; color: var(--caption); }
-.rd-stage { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 18px max(12px, env(safe-area-inset-left, 0px)) 18px max(12px, env(safe-area-inset-right, 0px)); min-height: 0; overflow: hidden; touch-action: pan-y; }
+.rd-stage { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 18px max(12px, env(safe-area-inset-left, 0px)) 18px max(12px, env(safe-area-inset-right, 0px)); min-height: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
 .navbtn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5); }
 .navbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 .navbtn:disabled { opacity: .3; cursor: default; }
@@ -216,6 +216,25 @@ dialog.reader::backdrop { background: transparent; }
 .rd-side { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--bg); z-index: 10; overflow-y: auto; padding: 22px; display: grid; gap: 18px; align-content: start; box-shadow: -20px 0 40px -20px rgba(0, 0, 0, .4); }
 .rd-side h3 { font: 600 17px/1.3 var(--f-display); }
 .rd-side .cite { background: var(--panel); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* Lector en celular y modo ampliado */
+@media (max-width: 700px) {
+  .rd-top .wrap { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  .rd-title { flex: 1 1 100%; }
+  .rd-title b { font-size: 14px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .rd-stage { grid-template-columns: minmax(0, 1fr); padding: 8px 6px; }
+  .navbtn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; z-index: 6; opacity: .9; }
+  #rd-prev { left: 8px; }
+  #rd-next { right: 8px; }
+  .rd-bottom .wrap { padding-block: 8px; gap: 8px; }
+}
+.rd-stage.zoomed { display: block; overflow: auto; touch-action: pan-x pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
+.rd-stage.zoomed .spread { height: auto !important; width: min(200%, 1100px); margin: 0 auto; display: block; }
+.rd-stage.zoomed .pg.single { width: 100%; height: auto; aspect-ratio: auto; }
+.rd-stage.zoomed .pg.single img { height: auto; }
+.rd-stage.zoomed .navbtn { position: fixed; top: 50%; transform: translateY(-50%); z-index: 6; }
+.rd-stage.zoomed #rd-prev { left: 8px; }
+.rd-stage.zoomed #rd-next { right: 8px; }
 
 /* Comentarios */
 .thread { display: grid; gap: 12px; }
@@ -601,6 +620,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
         <div class="pager">
           <input type="range" id="rd-range" min="0" max="0" value="0" aria-label="Ir a la página">
           <output id="rd-count"></output>
+          <button class="btn sm soft" type="button" id="rd-zoom" aria-pressed="false">Ampliar</button>
         </div>
         <div class="row" id="rd-actions"></div>
       </div>
@@ -763,7 +783,8 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
   // Lector tipo libro
   const dlg = $("#reader");
   let cur = null, pos = 0, busy = false;
-  const spreadMode = () => innerWidth >= 900;
+  let zoomed = false;
+  const spreadMode = () => innerWidth >= 900 && !zoomed;
   const localPages = () => (cur && LOCAL && LOCAL.bookPages && LOCAL.bookPages[cur.id]) || null;
   let pdfDoc = null, pdfFor = null, pdfjsReady = null, pdfLoading = null;
   const pdfCache = new Map();
@@ -819,7 +840,8 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
 
   function sizeSpread() {
     const st = $("#rd-stage"), sp = $("#rd-spread");
-    const h = st.clientHeight - 36, w = st.clientWidth - 140;
+    const narrow = innerWidth < 700;
+    const h = st.clientHeight - (narrow ? 16 : 36), w = Math.min(st.clientWidth, innerWidth) - (narrow ? 12 : 140);
     const n = spreadMode() ? 2 : 1;
     const ph = Math.max(200, Math.min(h, (w / n) / 0.74));
     sp.style.height = ph + "px";
@@ -844,7 +866,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
   function turn(dir) {
     const next = pos + dir;
     if (busy || next < 0 || next > maxPos()) return;
-    if (reduce || !spreadMode()) { pos = next; drawSpread(); return; }
+    if (reduce || !spreadMode()) { pos = next; drawSpread(); $("#rd-stage").scrollTop = 0; return; }
     busy = true;
     const sp = $("#rd-spread"), [l, r] = spreadOf(pos), [nl, nr] = spreadOf(next);
     const leaf = el("div", { class: "leaf " + (dir > 0 ? "fwd" : "back") },
@@ -908,7 +930,20 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
     }
   }
   function closeReader() { if (dlg.open) dlg.close(); }
-  dlg.addEventListener("close", () => { document.body.style.overflow = ""; cur = null; });
+  dlg.addEventListener("close", () => { document.body.style.overflow = ""; cur = null; setZoom(false); });
+  function setZoom(on) {
+    const first = cur ? (spreadOf(pos).find((i) => i != null) ?? 0) : 0;
+    zoomed = on;
+    $("#rd-zoom").setAttribute("aria-pressed", String(on));
+    $("#rd-zoom").textContent = on ? "Ajustar a la pantalla" : "Ampliar";
+    $("#rd-stage").classList.toggle("zoomed", on);
+    if (!cur) return;
+    lastMode = spreadMode();
+    pos = spreadMode() ? Math.ceil(first / 2) : first;
+    sizeSpread(); drawSpread();
+    $("#rd-stage").scrollTop = 0;
+  }
+  $("#rd-zoom").addEventListener("click", () => setZoom(!zoomed));
   $("#rd-close").addEventListener("click", closeReader);
   $("#rd-prev").addEventListener("click", () => turn(-1));
   $("#rd-next").addEventListener("click", () => turn(1));
@@ -926,10 +961,11 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
   let tx = null, swiped = false;
   $("#rd-spread").addEventListener("pointerdown", (e) => { tx = e.clientX; swiped = false; });
   $("#rd-spread").addEventListener("pointerup", (e) => {
-    if (tx != null && Math.abs(e.clientX - tx) > 50) { swiped = true; turn(e.clientX < tx ? 1 : -1); }
+    if (!zoomed && tx != null && Math.abs(e.clientX - tx) > 50) { swiped = true; turn(e.clientX < tx ? 1 : -1); }
     tx = null;
   });
   $("#rd-spread").addEventListener("click", (e) => {
+    if (zoomed) return;
     if (swiped) { swiped = false; return; }
     const r = e.currentTarget.getBoundingClientRect();
     turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
