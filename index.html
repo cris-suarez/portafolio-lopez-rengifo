@@ -328,6 +328,24 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   border: 0; border-radius: 999px; padding: 11px 16px; background: var(--ink); color: #fff; font: 600 13px/1 var(--f-body); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
 .mode-toggle[aria-pressed="true"] { background: var(--warm-2); }
 
+/* Portada en celular: foto arriba y todo más compacto */
+@media (max-width: 860px) {
+  header.film-hero .hero { padding-block: 4px 20px; gap: 18px; text-align: left; }
+  .hero .portrait { order: -1; width: min(52vw, 210px); }
+  .hero .photo-wrap { margin-bottom: 0; }
+  .hero .badge-card, .hero .ids { display: none; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); margin: 8px 0 10px; }
+  .hero .eyebrow { font-size: 11px; }
+  .hero .lead { font-size: 16px; line-height: 1.5; }
+  .hero .row { margin-top: 18px; }
+  .hero .row .btn { flex: 1 1 auto; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+  .stats strong { font-size: 20px; }
+  .stats span { font-size: 11px; }
+  .reel { padding-block: 0 16px; gap: 8px 12px; }
+  .reel .credit { font-size: 11px; flex-basis: 100%; }
+}
+
 /* Pie de página */
 footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-top: 0; padding-block: 56px 28px; font-size: 14px; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
@@ -386,7 +404,7 @@ footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-
         <div><strong id="n-art">8</strong><span>artículos en revistas indexadas</span></div>
         <div><strong>38</strong><span>tesis asesoradas</span></div>
         <div><strong>7</strong><span>libros y capítulos</span></div>
-        <div><strong>1987</strong><span>año en que empezó a enseñar en la UNCP</span></div>
+        <div><strong>1987</strong><span>empezó a enseñar en la UNCP</span></div>
       </div>
     </div>
     <div class="portrait rise" style="--i:2">
