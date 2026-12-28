@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carlos Fernando López Rengifo · Portafolio</title>
+  <meta name="description" content="Portafolio del Dr. López Rengifo, docente investigador en educación matemática de la UNCP.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cambria:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: #ffffff; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Cambria', Georgia, serif;
+      font-weight: 400;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 400; }
+    h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+    h3 { font-size: 1.5rem; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e0e0e0;
+      padding: 1.5rem 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0f8a6a;
+    }
+
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      text-decoration: none;
+      color: #666;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #0f8a6a; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 5rem 0;
+      min-height: 70vh;
+    }
+
+    .hero-text h1 {
+      margin-bottom: 1.5rem;
+      color: #1a1a1a;
+    }
+
+    .hero-text h1 .accent {
+      color: #0f8a6a;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .credentials {
+      display: grid;
+      gap: 1.5rem;
+      margin: 3rem 0;
+      padding: 2rem;
+      background: #f8f8f8;
+      border-radius: 16px;
+    }
+
+    .credential-item {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .credential-item strong {
+      color: #0f8a6a;
+      min-width: 120px;
+      font-weight: 600;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      margin: 2.5rem 0;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: #0f8a6a;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #0d7557;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 138, 106, 0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #0f8a6a;
+      border: 2px solid #0f8a6a;
+    }
+    .btn-secondary:hover {
+      background: #f0faf8;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-frame {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #0f8a6a 0%, #2bb3a0 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      font-weight: 700;
+      box-shadow: 0 20px 50px rgba(15, 138, 106, 0.2);
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+      padding: 3rem;
+      background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+      border-radius: 16px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #0f8a6a;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    /* SECTION */
+    section {
+      padding: 5rem 0;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0f8a6a;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.22, 0.8, 0.24, 1);
+    }
+
+    .card:hover {
+      border-color: #0f8a6a;
+      box-shadow: 0 20px 40px rgba(15, 138, 106, 0.1);
+      transform: translateY(-8px);
+    }
+
+    .card-year {
+      color: #0f8a6a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+
+    .card-description {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0d1512;
+      color: rgba(255,255,255,0.8);
+      padding: 4rem 0 2rem;
+      margin-top: 5rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand h3 {
+      color: white;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .footer-nav h4 {
+      color: #8fe3c9;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .footer-nav a {
+      display: block;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 3rem 0;
+      }
+
+      nav { gap: 1rem; }
+      nav a { font-size: 0.85rem; }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 2rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">CF. López Rengifo</a>
+        <nav>
+          <a href="#investigaciones">Investigaciones</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#tesis">Tesis</a>
+          <a href="#trayectoria">Trayectoria</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container" style="grid-column: 1;">
+      <div class="hero-text">
+        <h1>Carlos Fernando <span class="accent">López Rengifo</span></h1>
+
+        <p class="hero-subtitle">
+          Docente investigador en educación matemática. Profesor en la Facultad de Educación de la UNCP. Estudia cómo mejorar la enseñanza de la matemática en las aulas del Perú.
+        </p>
+
+        <div class="credentials">
+          <div class="credential-item">
+            <strong>Grado:</strong>
+            <span>Doctor en Ciencias de la Educación</span>
+          </div>
+          <div class="credential-item">
+            <strong>RENACYT:</strong>
+            <span>PD045636</span>
+          </div>
+          <div class="credential-item">
+            <strong>ORCID:</strong>
+            <span>0000-0003-4129-3009</span>
+          </div>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="#investigaciones" class="btn btn-primary">Ver investigaciones</a>
+          <a href="#proyectos" class="btn btn-secondary">Proyectos</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number">8</span>
+            <div class="stat-label">Artículos publicados</div>
+          </div>
+          <div class="stat">
+            <span class="stat-number">38</span>
+            <div class="stat-label">Tesis asesoradas</div>
+          </div>
+          <div class="stat">
+            <span class="stat-number">7</span>
+            <div class="stat-label">Libros y capítulos</div>
+          </div>
+          <div class="stat">
+            <span class="stat-number">39+</span>
+            <div class="stat-label">Años enseñando</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-image" style="grid-column: 2;">
+      <div class="hero-image-frame">
+        CL
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTIGACIONES -->
+  <section id="investigaciones">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Publicaciones</div>
+        <h2>Investigaciones publicadas</h2>
+        <p>Artículos en revistas indexadas y libros sobre educación matemática, publicados en la UNCP y repositorios académicos.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-year">2023</div>
+          <h3 class="card-title">El papel de la educación en el desarrollo de la ciudadanía intercultural</h3>
+          <p class="card-description">Ensayo sobre la educación intercultural en el contexto peruano. Publicado en Fondo Editorial UNCP.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2022</div>
+          <h3 class="card-title">El método histórico-lógico en la enseñanza de las ciencias naturales</h3>
+          <p class="card-description">Artículo que muestra cómo el método histórico-lógico complementa la enseñanza de ciencias.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2021</div>
+          <h3 class="card-title">Análisis de los currículos de matemática en universidades peruanas</h3>
+          <p class="card-description">Comparación de planes de estudio en cinco universidades del Perú en la especialidad de Matemática.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Investigación aplicada</div>
+        <h2>Proyectos de investigación</h2>
+        <p>Proyectos dirigidos como investigador principal en la UNCP enfocados en mejorar la educación matemática.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-year">2018-2019</div>
+          <h3 class="card-title">Currículos de matemática en Educación</h3>
+          <p class="card-description">Revisión de planes de estudio de Matemática en facultades de Educación del Perú.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2016-2017</div>
+          <h3 class="card-title">Aprendizaje de área y superficie</h3>
+          <p class="card-description">Estudio sobre cómo aprenden estos conceptos los estudiantes de secundaria de Huancayo.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2015-2016</div>
+          <h3 class="card-title">Dificultades en el aprendizaje de matemática</h3>
+          <p class="card-description">Investigación de las dificultades que encuentran estudiantes de la UNCP al aprender matemática.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESIS -->
+  <section id="tesis">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Asesoría</div>
+        <h2>Tesis asesoradas</h2>
+        <p>Ha asesorado 38 tesis de licenciatura, maestría y doctorado en la UNCP.</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-year">2026</div>
+          <h3 class="card-title">Flipped classroom y aprendizaje de funciones</h3>
+          <p class="card-description">Estudio de metodología flipped classroom en cuarto de secundaria.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2025</div>
+          <h3 class="card-title">Talleres de fortalecimiento de habilidades</h3>
+          <p class="card-description">Propuesta de talleres para profesores en innovación pedagógica.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-year">2024</div>
+          <h3 class="card-title">Estrategias VAK en educación</h3>
+          <p class="card-description">Aplicación de estrategias VAK en educación para el trabajo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Carlos Fernando López Rengifo</h3>
+          <p>Docente investigador en educación matemática. Facultad de Educación, UNCP. Huancayo, Perú.</p>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Portafolio</h4>
+          <a href="#investigaciones">Investigaciones</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#tesis">Tesis</a>
+          <a href="#trayectoria">Trayectoria</a>
+        </div>
+
+        <div class="footer-nav">
+          <h4>Perfiles académicos</h4>
+          <a href="https://orcid.org/0000-0003-4129-3009" target="_blank">ORCID</a>
+          <a href="https://www.scopus.com" target="_blank">Scopus</a>
+          <a href="https://renacyt.concytec.gob.pe" target="_blank">RENACYT</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Carlos Fernando López Rengifo. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

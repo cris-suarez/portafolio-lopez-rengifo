@@ -1,0 +1,223 @@
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="sitebar" id="top">
+  <div class="wrap bar-in">
+    <a class="brand" href="#inicio" aria-label="Carlos Fernando López Rengifo, ir al inicio">López Rengifo</a>
+    <nav id="menu" class="menu" aria-label="Secciones">
+      <a href="#investigaciones">Investigaciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#tesis">Tesis</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#formacion">Formación</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio" aria-labelledby="h1">
+    <div class="wrap hero-in">
+      <h1 id="h1">
+        <span class="first">Carlos Fernando</span>
+        <span class="w w1">López</span>
+        <span class="w w2">Rengifo</span>
+      </h1>
+      <div class="portrait"><div class="photo" id="photo"></div></div>
+      <div class="hero-lo">
+        <p class="mono">Facultad de Educación · UNCP · Huancayo</p>
+        <p class="lead">Docente investigador en educación matemática. Forma profesores en la UNCP y estudia cómo mejorar la enseñanza de la matemática en las aulas del Perú.</p>
+        <div class="cta">
+          <a class="btn gold" href="#investigaciones">Leer sus investigaciones</a>
+          <a class="btn line" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+      <dl class="figs">
+        <div><dd id="n-art">8</dd><dt>artículos en revistas indexadas</dt></div>
+        <div><dd>38</dd><dt>tesis asesoradas</dt></div>
+        <div><dd>7</dd><dt>libros y capítulos</dt></div>
+        <div><dd>1987</dd><dt>empezó a enseñar en la UNCP</dt></div>
+      </dl>
+      <p class="badge"><b>Doctor en Ciencias de la Educación</b> · Investigador RENACYT · CONCYTEC</p>
+      <div class="photo-edit" id="photo-edit" hidden>
+        <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="btn sm line" type="button" id="photo-btn">Subir foto</button>
+      </div>
+      <p class="status" id="photo-status" role="status"></p>
+    </div>
+  </section>
+
+  <div class="marquee" role="group" aria-label="Temas de trabajo">
+    <div class="mq-track">
+      <span>Didáctica de la matemática</span><span>Formación de docentes</span><span>Gestión curricular</span><span>Evaluación de competencias</span><span>Acreditación de la calidad</span><span>Epistemología de la investigación</span>
+      <span aria-hidden="true">Didáctica de la matemática</span><span aria-hidden="true">Formación de docentes</span><span aria-hidden="true">Gestión curricular</span><span aria-hidden="true">Evaluación de competencias</span><span aria-hidden="true">Acreditación de la calidad</span><span aria-hidden="true">Epistemología de la investigación</span>
+    </div>
+  </div>
+
+  <section class="campus" aria-label="Fotos de la UNCP">
+    <div class="film" id="film" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="reel" id="reel">
+        <button class="play" type="button" id="reel-play" aria-label="Pausar las fotos"></button>
+        <div class="bars" id="reel-bars" role="group" aria-label="Fotos de la UNCP"></div>
+        <p class="credit" id="reel-credit" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ids" aria-label="Identificadores académicos">
+    <div class="wrap ids-in">
+      <span><b>RENACYT</b> P0045636</span>
+      <a href="https://orcid.org/0000-0003-4129-3009" target="_blank" rel="noopener"><b>ORCID</b> 0000-0003-4129-3009</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58168675000" target="_blank" rel="noopener"><b>Scopus</b> 58168675000</a>
+      <span><b>WoS</b> A-9773-2019</span>
+    </div>
+  </div>
+
+  <section class="sec bone" id="investigaciones" aria-labelledby="t-inv">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <p class="idx">01 / Biblioteca</p>
+        <h2 id="t-inv">Investigaciones</h2>
+        <p class="sub">Ocho artículos en revistas científicas y tres libros publicados por la UNCP. Abre cualquiera para leerlo completo, página por página.</p>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="q" type="search" placeholder="Buscar por título, revista o coautor" aria-label="Buscar investigaciones">
+        </div>
+        <div class="chips" id="years" role="group" aria-label="Filtrar por año"></div>
+      </div>
+      <div id="shelf"><div class="empty">Cargando la biblioteca…</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="proyectos" aria-labelledby="t-proy">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <p class="idx">02 / Investigación aplicada</p>
+        <h2 id="t-proy">Proyectos</h2>
+        <p class="sub">Proyectos que dirigió como investigador principal en la UNCP.</p>
+      </div>
+      <button id="toggle-form" type="button" hidden></button>
+      {{FORM}}
+      <div id="list"><div class="empty">Cargando proyectos…</div></div>
+    </div>
+  </section>
+
+  <section class="sec bone" id="tesis" aria-labelledby="t-tesis">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <p class="idx">03 / Asesoría</p>
+        <h2 id="t-tesis">Tesis asesoradas</h2>
+        <p class="sub">Tesis de licenciatura, maestría y doctorado que asesoró en la UNCP, registradas en el repositorio institucional. Cada título lleva al texto completo.</p>
+      </div>
+      <div class="chips" id="tesis-filter" role="group" aria-label="Filtrar por grado"></div>
+      <ul class="tesis" id="tesis-list"></ul>
+      <button class="btn dark" type="button" id="tesis-more"></button>
+    </div>
+  </section>
+
+  <section class="sec ink" id="trayectoria" aria-labelledby="t-tray">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <p class="idx">04 / Experiencia</p>
+        <h2 id="t-tray">Trayectoria</h2>
+        <p class="sub">Más de tres décadas vinculado a la UNCP como docente, investigador y responsable de gestión académica.</p>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <div class="switch" role="tablist" aria-label="Tipo de experiencia">
+            <button type="button" role="tab" data-t="uncp" aria-selected="true">Docencia</button>
+            <button type="button" role="tab" data-t="gestion" aria-selected="false">Gestión</button>
+            <button type="button" role="tab" data-t="otras" aria-selected="false">Otras instituciones</button>
+          </div>
+          <ul class="timeline" id="timeline" aria-live="polite"></ul>
+        </div>
+        <div class="panel">
+          <h3>Temas de trabajo</h3>
+          <p class="topics">Didáctica de la matemática · Formación de docentes · Gestión curricular · Evaluación de competencias · Acreditación de la calidad · Epistemología de la investigación</p>
+          <h3>Instituciones</h3>
+          <div class="marks" id="marks"></div>
+          <p class="small">Logos tomados de Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="formacion" aria-labelledby="t-form">
+    <div class="wrap">
+      <div class="sh" data-r>
+        <p class="idx">05 / Grados académicos</p>
+        <h2 id="t-form">Formación y libros</h2>
+      </div>
+      <div class="cols two">
+        <div>
+          <h3 class="h3">Grados</h3>
+          <ol class="degrees">
+            <li><strong>Doctor en Ciencias de la Educación</strong>Universidad Nacional del Centro del Perú</li>
+            <li><strong>Maestro en Ciencias de la Educación</strong>Mención en Evaluación y Acreditación de la Calidad Educativa · Universidad Nacional de Educación Enrique Guzmán y Valle (La Cantuta)</li>
+            <li><strong>Maestro en Educación</strong>Mención en Docencia y Gestión Educativa · Universidad César Vallejo</li>
+            <li><strong>Licenciado en Matemáticas y Física</strong>Universidad Nacional del Centro del Perú</li>
+            <li><strong>Bachiller en Pedagogía y Humanidades, y en Matemáticas y Física</strong>Universidad Nacional del Centro del Perú</li>
+          </ol>
+          <p class="small">Docente ordinario a tiempo completo. Categoría: asociado desde 2017 según CTI Vitae; el directorio de la UNCP lo registra como auxiliar.</p>
+        </div>
+        <div>
+          <h3 class="h3">Libros y capítulos</h3>
+          <ul class="books-list">
+            <li><span class="y">2023</span><span>El papel de la educación y el desarrollo de la ciudadanía intercultural en el Perú</span></li>
+            <li><span class="y">2023</span><span>Epistemología aplicada a la investigación pedagógica: una mirada a la realidad universitaria peruana</span></li>
+            <li><span class="y">2022</span><span>Investigación educativa: epistemología, praxis e instrumentos (editor)</span></li>
+            <li><span class="y">2021</span><span>Perfil de egreso: educación superior universitaria</span></li>
+            <li><span class="y">2019</span><span>Red de Investigación de Posgrado en Educación: creación y perspectivas</span></li>
+            <li><span class="y">2015</span><span>Evaluación de competencias matemáticas en Educación Básica Regular</span></li>
+            <li><span class="y">2013</span><span>Estrategias en matemática y comunicación para el II y III ciclo de EBR</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img id="foot-logo" alt="Universidad Nacional del Centro del Perú">
+      <div>
+        <b>Carlos Fernando López Rengifo</b>
+        <span>Docente investigador · Facultad de Educación<br>Universidad Nacional del Centro del Perú · Huancayo, Perú</span>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+      <span class="foot-label">Portafolio</span>
+      <a href="#investigaciones">Investigaciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#tesis">Tesis asesoradas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#formacion">Formación</a>
+    </nav>
+    <div class="foot-nav">
+      <span class="foot-label">Perfiles académicos</span>
+      <a href="https://orcid.org/0000-0003-4129-3009" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58168675000" target="_blank" rel="noopener">Scopus</a>
+      <a href="https://repositorio.uncp.edu.pe/" target="_blank" rel="noopener">Repositorio UNCP</a>
+      <span>RENACYT P0045636</span>
+    </div>
+  </div>
+  <div class="wrap" id="todo" hidden>
+    <div class="foot-todo">
+      <b>Pendiente de completar (solo lo ven los editores):</b>
+      correo institucional, sílabos, sesiones de aprendizaje, material didáctico, constancias de evaluación docente, certificados de capacitación y premios.
+    </div>
+  </div>
+  <div class="mega" data-w="López Rengifo" aria-hidden="true"></div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Carlos Fernando López Rengifo</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<button class="mode-toggle" id="mode-toggle" type="button" hidden aria-pressed="false">Vista pública · Editar</button>
+
+{{DIALOG}}

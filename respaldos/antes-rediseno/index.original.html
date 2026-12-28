@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>López Rengifo · Portafolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;1,400&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: Soft Iris Showcase — cabecera con retrato, estante de libros que se abren en un lector a doble página, paneles suaves de 24px. Un solo tema claro a propósito. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1c1f1e;
+  --grey: #5b625f;
+  --caption: #69726e;
+  --panel: #f3f6f4;
+  --track: #e6ebe8;
+  --frame: #eef6f2;
+  --accent: #0f8a6a;
+  --accent-2: #2bb3a0;
+  --warm: #e8a317;
+  --warm-2: #e2622b;
+  --danger: #b4412f;
+  --shelf: #d9e3de;
+  --dim: #1d2a25;
+  --f-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --gutter: 20px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--f-body); }
+.wrap { max-width: 1140px; margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+button { font: inherit; cursor: pointer; color: inherit; }
+.eyebrow { font: 600 12px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--grey); }
+.small { font-size: 13px; color: var(--caption); }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 16px; border: 0; background: var(--ink); color: var(--bg); font: 600 14px/1 var(--f-body); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(28, 31, 30, .45); }
+.btn.soft { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--track); }
+.btn.soft:hover { box-shadow: 0 0 0 1px var(--track), 0 10px 20px -10px rgba(28, 31, 30, .25); }
+.btn.sm { min-height: 38px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+.btn.danger { background: var(--danger); }
+.btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lb { background: none; border: 0; padding: 0; font-size: 13px; color: var(--caption); text-decoration: underline; text-underline-offset: 3px; }
+.lb:hover { color: var(--ink); }
+
+/* Portada tipo video: fotos de la UNCP con zoom lento y fundido */
+header.film-hero { position: relative; overflow: hidden; background: #0d1512; color: #fff; isolation: isolate; }
+.film { position: absolute; inset: 0; z-index: -2; }
+.film .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
+.film .slide.on { opacity: 1; }
+.film img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); }
+.shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(7, 13, 11, .88) 0%, rgba(7, 13, 11, .66) 46%, rgba(7, 13, 11, .3) 100%), linear-gradient(0deg, rgba(7, 13, 11, .75), transparent 38%); }
+header.film-hero nav.top .name, header.film-hero nav.top ul a { color: #fff; }
+header.film-hero nav.top ul a:hover { color: #8fe3c9; }
+header.film-hero .hero .eyebrow { color: #8fe3c9; }
+header.film-hero .hero h1 { color: #fff; }
+header.film-hero .hero h1 .grad { background-image: linear-gradient(90deg, #8fe3c9, #3cc3ad); }
+header.film-hero .hero .lead { color: rgba(255, 255, 255, .86); }
+header.film-hero .stats span { color: rgba(255, 255, 255, .7); }
+header.film-hero .btn { background: #fff; color: var(--ink); }
+header.film-hero .btn.soft { background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4); }
+header.film-hero .ids > * { background: rgba(255, 255, 255, .12); color: #fff; }
+header.film-hero .ids b { color: rgba(255, 255, 255, .7); }
+header.film-hero .status { color: rgba(255, 255, 255, .75); }
+header.film-hero .hero { padding-block: 48px 40px; }
+.reel { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-block: 0 26px; }
+.reel .play { width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(255, 255, 255, .14); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.reel .play svg { width: 14px; height: 14px; fill: currentColor; }
+.reel .bars { display: flex; gap: 6px; flex: 0 1 260px; min-width: 140px; }
+.reel .bars button { flex: 1; height: 16px; padding: 6px 0; border: 0; background: none; }
+.reel .bars i { display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .3); overflow: hidden; }
+.reel .bars i::after { content: ""; display: block; height: 100%; width: 0; background: #fff; }
+.reel .bars button.done i::after { width: 100%; }
+.reel .bars button.on i::after { width: 100%; animation: fill var(--dur, 7s) linear; }
+.reel.paused .bars button.on i::after { animation: none; width: 100%; }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+.reel .credit { font-size: 12px; color: rgba(255, 255, 255, .72); min-width: 0; }
+.reel .credit b { color: #fff; font-weight: 600; }
+.reel .credit a { color: rgba(255, 255, 255, .72); }
+@media (prefers-reduced-motion: no-preference) {
+  .film .slide.on img { animation: kb 9s linear forwards; }
+  .film .slide.alt.on img { animation-name: kb2; }
+  @keyframes kb { from { transform: scale(1.06); } to { transform: scale(1.18) translate3d(-2%, -1.5%, 0); } }
+  @keyframes kb2 { from { transform: scale(1.18) translate3d(2%, -1%, 0); } to { transform: scale(1.06); } }
+}
+
+/* Navegación */
+header { position: relative; overflow: hidden; }
+.glow { position: absolute; top: -120px; right: -120px; width: min(820px, 95vw); height: 620px; pointer-events: none;
+  background: radial-gradient(closest-side at 60% 40%, rgba(43, 179, 160, .32), rgba(15, 138, 106, .1) 60%, transparent 100%); filter: blur(24px); }
+nav.top { position: relative; z-index: 2; }
+nav.top .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+nav.top .name { font: 600 14px/1 var(--f-body); white-space: nowrap; text-decoration: none; }
+nav.top ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+nav.top ul a { font: 500 14px/1.7 var(--f-body); text-decoration: none; }
+nav.top ul a:hover { color: var(--accent); }
+@media (max-width: 760px) { nav.top ul { display: none; } }
+
+/* Portada */
+.hero { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 48px 64px; }
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 24px 48px; } }
+.hero h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; margin: 14px 0 18px; }
+.hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { font-size: 18px; line-height: 1.6; color: var(--grey); max-width: 52ch; }
+.hero .row { margin-top: 26px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 34px; max-width: 560px; }
+.stats div { display: grid; gap: 2px; }
+.stats strong { font: 700 28px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.stats span { font-size: 13px; color: var(--caption); line-height: 1.3; }
+@media (max-width: 480px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; } }
+
+.portrait { position: relative; justify-self: center; width: min(100%, 380px); }
+.photo { position: relative; aspect-ratio: 825 / 962; display: grid; place-items: end center; }
+.photo::before { content: ""; position: absolute; left: 6%; right: 6%; top: 14%; bottom: 0; border-radius: 50% 50% 24px 24px / 38% 38% 24px 24px;
+  background: radial-gradient(circle at 50% 35%, rgba(143, 227, 201, .55), rgba(43, 179, 160, .22) 55%, rgba(13, 21, 18, .2) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.photo img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; display: block; filter: drop-shadow(0 24px 28px rgba(0, 0, 0, .45)); }
+.photo .monogram { position: relative; align-self: center; }
+.monogram { display: grid; justify-items: center; gap: 10px; color: var(--accent); }
+.monogram b { font: 700 96px/1 var(--f-display); letter-spacing: -.04em; }
+.monogram span { font-size: 13px; color: var(--caption); }
+.photo-wrap { position: relative; margin-bottom: 30px; }
+.badge-card { color: var(--ink); position: absolute; left: -18px; bottom: -22px; background: var(--bg); border-radius: 18px; padding: 12px 16px; box-shadow: 0 0 0 1px var(--track), 0 18px 30px -18px rgba(28, 31, 30, .35); display: grid; gap: 2px; max-width: 78%; }
+.badge-card b { font: 600 14px/1.25 var(--f-display); }
+.badge-card span { font-size: 12px; color: var(--caption); }
+@media (max-width: 480px) { .badge-card { left: 10px; } }
+.photo-edit { position: absolute; top: 14px; right: 14px; }
+.ids { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; justify-content: center; }
+.ids > * { display: inline-flex; gap: 6px; align-items: baseline; padding: 7px 12px; border-radius: 14px; background: var(--panel); font-size: 12px; text-decoration: none; }
+.ids b { font-weight: 600; color: var(--grey); }
+
+/* Secciones */
+section { padding-block: 72px; scroll-margin-top: 8px; }
+section + section { border-top: 1px solid var(--track); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 30px; max-width: 64ch; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.15; font-weight: 600; letter-spacing: -.01em; }
+.sec-head p { color: var(--grey); font-size: 17px; }
+
+/* Biblioteca */
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.search { position: relative; flex: 1 1 280px; max-width: 420px; }
+.search input { padding-left: 40px; }
+.search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: var(--caption); fill: none; stroke-width: 2; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 8px 14px; border-radius: 14px; background: var(--bg); border: 0; font-size: 13px; box-shadow: 0 0 0 1px var(--track); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; }
+@media (max-width: 1000px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; } }
+.book { display: grid; gap: 14px; align-content: start; text-align: left; background: none; border: 0; padding: 0; min-width: 0; }
+.cover { position: relative; aspect-ratio: 3 / 4; border-radius: 4px 12px 12px 4px; overflow: hidden; background: #fff;
+  box-shadow: 0 1px 0 var(--shelf), 0 22px 30px -18px rgba(28, 31, 30, .5), 0 4px 10px -4px rgba(28, 31, 30, .2);
+  transform: perspective(900px) rotateY(0deg); transform-origin: left center; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.cover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 14px; z-index: 1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(255, 255, 255, .25) 45%, rgba(0, 0, 0, .08)); }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, .22), transparent 40%); }
+.book:hover .cover, .book:focus-visible .cover { transform: perspective(900px) rotateY(-14deg); box-shadow: 18px 26px 36px -20px rgba(28, 31, 30, .55); }
+.cover .open-tag { position: absolute; right: 10px; bottom: 10px; z-index: 2; background: var(--ink); color: var(--bg); font: 600 12px/1 var(--f-body); padding: 7px 10px; border-radius: 10px; opacity: 0; transform: translateY(4px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.book:hover .open-tag, .book:focus-visible .open-tag { opacity: 1; transform: none; }
+.book .meta { font-size: 12px; color: var(--caption); display: flex; gap: 6px; flex-wrap: wrap; }
+.book .meta b { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.book h3 { font: 600 15px/1.35 var(--f-display); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.empty { border-radius: 24px; background: var(--panel); padding: 40px 24px; text-align: center; color: var(--grey); }
+
+/* Lector */
+dialog.reader { width: 100vw; max-width: 100vw; overflow: hidden; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--dim); color: var(--ink); }
+dialog.reader::backdrop { background: transparent; }
+.rd { height: 100%; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.rd-top, .rd-bottom { background: var(--bg); }
+.rd-top .wrap { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.rd-title { min-width: 0; }
+.rd-title b { display: block; font: 600 15px/1.3 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-title span { font-size: 12px; color: var(--caption); }
+.rd-stage { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 18px max(12px, env(safe-area-inset-left, 0px)) 18px max(12px, env(safe-area-inset-right, 0px)); min-height: 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.navbtn { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: var(--ink); display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .5); }
+.navbtn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.navbtn:disabled { opacity: .3; cursor: default; }
+.spread { position: relative; justify-self: center; height: 100%; max-height: 100%; display: flex; perspective: 2400px; }
+.pg { position: relative; height: 100%; aspect-ratio: 0.74; background: #fff; overflow: hidden; }
+.pg img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pg.left { border-radius: 6px 0 0 6px; box-shadow: inset -18px 0 24px -18px rgba(0, 0, 0, .3); }
+.pg.right { border-radius: 0 6px 6px 0; box-shadow: inset 18px 0 24px -18px rgba(0, 0, 0, .3); }
+.pg.blank { background: transparent; box-shadow: none; }
+.pg.single { border-radius: 6px; box-shadow: none; }
+.spread::after { content: ""; position: absolute; inset: -4px; z-index: -1; border-radius: 10px; box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .7); pointer-events: none; }
+.leaf { position: absolute; top: 0; height: 100%; aspect-ratio: 0.74; transform-style: preserve-3d; z-index: 5; transition: transform .7s var(--ease); }
+.leaf.fwd { left: 50%; transform-origin: left center; }
+.leaf.back { right: 50%; transform-origin: right center; }
+.leaf > div { position: absolute; inset: 0; backface-visibility: hidden; background: #fff; overflow: hidden; }
+.leaf > div img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.leaf .b { transform: rotateY(180deg); }
+.leaf.fwd .f::after, .leaf.back .f::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 30%); }
+.rd-bottom .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; padding-block: 12px; }
+@media (max-width: 760px) { .rd-bottom .wrap { grid-template-columns: 1fr; } }
+.pager { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pager input[type="range"] { flex: 1; accent-color: var(--accent); min-width: 0; padding: 0; box-shadow: none; }
+.pager output { font-size: 13px; color: var(--grey); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rd-info { display: none; }
+.rd-side { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--bg); z-index: 10; overflow-y: auto; padding: 22px; display: grid; gap: 18px; align-content: start; box-shadow: -20px 0 40px -20px rgba(0, 0, 0, .4); }
+.rd-side h3 { font: 600 17px/1.3 var(--f-display); }
+.rd-side .cite { background: var(--panel); border-radius: 14px; padding: 12px 14px; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* Lector en celular y modo ampliado */
+@media (max-width: 700px) {
+  .rd-top .wrap { flex-wrap: wrap; gap: 8px; padding-block: 10px; }
+  .rd-title { flex: 1 1 100%; }
+  .rd-title b { font-size: 14px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .rd-stage { grid-template-columns: minmax(0, 1fr); padding: 8px 6px; }
+  .navbtn { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; z-index: 6; opacity: .9; }
+  #rd-prev { left: 8px; }
+  #rd-next { right: 8px; }
+  .rd-bottom .wrap { padding-block: 8px; gap: 8px; }
+}
+.rd-stage.zoomed { display: block; overflow: auto; touch-action: pan-x pan-y pinch-zoom; -webkit-overflow-scrolling: touch; }
+.rd-stage.zoomed .spread { height: auto !important; width: min(200%, 1100px); margin: 0 auto; display: block; }
+.rd-stage.zoomed .pg.single { width: 100%; height: auto; aspect-ratio: auto; }
+.rd-stage.zoomed .pg.single img { height: auto; }
+.rd-stage.zoomed .navbtn { position: fixed; top: 50%; transform: translateY(-50%); z-index: 6; }
+.rd-stage.zoomed #rd-prev { left: 8px; }
+.rd-stage.zoomed #rd-next { right: 8px; }
+
+/* Comentarios */
+.thread { display: grid; gap: 12px; }
+.comment { display: grid; grid-template-columns: 30px 1fr; gap: 10px; min-width: 0; }
+.comment img { width: 30px; height: 30px; border-radius: 50%; background: var(--track); }
+.c-head { font-size: 12px; color: var(--caption); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.c-head b { color: var(--ink); font-weight: 600; font-size: 13px; }
+.comment p { margin-top: 2px; font-size: 14px; overflow-wrap: anywhere; white-space: pre-line; }
+.composer { display: grid; gap: 8px; }
+.status { font-size: 13px; color: var(--caption); }
+.status.err { color: var(--danger); }
+.note { font-size: 13px; color: var(--caption); background: var(--panel); border-radius: 12px; padding: 10px 12px; }
+
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 500; color: var(--grey); min-width: 0; }
+input, select, textarea { font: 400 15px/1.4 var(--f-body); color: var(--ink); background: var(--bg); border: 0; box-shadow: 0 0 0 1px var(--track); border-radius: 12px; padding: 11px 13px; width: 100%; }
+input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+textarea { resize: vertical; min-height: 80px; }
+
+/* Proyectos */
+.proj-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: end; margin-bottom: 30px; }
+.proj-head .sec-head { margin-bottom: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--bg); border-radius: 28px; padding: 22px; display: grid; gap: 12px; min-width: 0; box-shadow: 0 0 0 1px var(--track); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--track), 0 18px 34px -22px rgba(15, 138, 106, .4); }
+.card .media { border-radius: 16px; overflow: hidden; background: var(--frame); aspect-ratio: 16 / 9; }
+.card .media img, .card .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+.kind { font: 600 11px/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 8px; background: var(--frame); color: var(--accent); }
+.yr { font: 600 13px/1 var(--f-body); color: var(--caption); font-variant-numeric: tabular-nums; }
+.card h3 { font: 600 17px/1.3 var(--f-display); overflow-wrap: anywhere; }
+.card p { font-size: 14.5px; color: var(--grey); overflow-wrap: anywhere; white-space: pre-line; }
+.card .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+.card .links a { color: var(--accent); font-weight: 500; overflow-wrap: anywhere; }
+.card .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px solid var(--track); }
+.card .thread { background: var(--panel); border-radius: 18px; padding: 14px; }
+.confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px; border-radius: 16px; background: var(--panel); font-size: 13px; }
+.uploader { border-radius: 28px; background: var(--panel); padding: 24px; margin-bottom: 24px; display: grid; gap: 14px; }
+.uploader .r3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; }
+.uploader .r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .uploader .r3, .uploader .r2 { grid-template-columns: 1fr; } }
+
+/* Tesis */
+.tesis { list-style: none; margin: 0; padding: 0; display: grid; }
+.tesis li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--track); }
+.tesis .y { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+.tesis a { font: 600 15.5px/1.4 var(--f-display); text-decoration: none; overflow-wrap: anywhere; }
+.tesis a:hover { color: var(--accent); text-decoration: underline; }
+.tesis .who { display: block; font-size: 13px; color: var(--caption); margin-top: 3px; }
+
+/* Trayectoria */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border-radius: 24px; padding: 28px; min-width: 0; }
+.panel h3 { font: 600 18px/1.3 var(--f-display); margin-bottom: 14px; }
+.switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--bg); box-shadow: 0 0 0 1px var(--track); margin-bottom: 18px; flex-wrap: wrap; }
+.switch button { border: 0; background: transparent; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 500; color: var(--grey); }
+.switch button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--track); font-size: 15px; }
+.timeline li:last-child { border-bottom: 0; }
+.timeline .y { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 14px; }
+.degrees { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.degrees li { display: grid; gap: 2px; font-size: 14px; color: var(--grey); }
+.degrees strong { color: var(--ink); font: 600 15px/1.3 var(--f-display); }
+.marks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; margin-top: 6px; }
+@media (max-width: 480px) { .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mark { display: grid; gap: 6px; text-align: center; }
+.mark .logo { height: 78px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 0 0 1px var(--track); }
+.mark .logo img { max-height: 100%; max-width: 100%; object-fit: contain; display: block; }
+.mark strong { display: block; font: 600 13px/1.2 var(--f-display); }
+.mark span { font-size: 12px; color: var(--caption); }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics span { padding: 8px 14px; border-radius: 14px; background: var(--bg); font-size: 14px; }
+.books-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.books-list li { display: grid; grid-template-columns: 82px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--track); font-size: 15px; }
+.books-list li:last-child { border-bottom: 0; }
+.books-list .y { font-weight: 600; color: var(--warm-2); font-variant-numeric: tabular-nums; font-size: 14px; }
+
+footer { padding-block: 48px 64px; border-top: 1px solid var(--track); color: var(--grey); font-size: 13px; }
+footer .cols { gap: 28px; }
+footer h3 { font: 600 15px/1.3 var(--f-display); color: var(--ink); margin-bottom: 8px; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.todo { list-style: none; padding: 0 !important; }
+.todo li { display: flex; gap: 10px; align-items: baseline; }
+.todo li::before { content: ""; flex: none; width: 11px; height: 11px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px var(--warm); transform: translateY(1px); }
+
+/* Interruptor de edición: solo lo ven los editores */
+.mode-toggle { position: fixed; z-index: 30; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  border: 0; border-radius: 999px; padding: 11px 16px; background: var(--ink); color: #fff; font: 600 13px/1 var(--f-body); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .5); }
+.mode-toggle[aria-pressed="true"] { background: var(--warm-2); }
+
+/* Portada en celular: foto arriba y todo más compacto */
+@media (max-width: 860px) {
+  header.film-hero .hero { padding-block: 4px 20px; gap: 18px; text-align: left; }
+  .hero .portrait { order: -1; width: min(52vw, 210px); }
+  .hero .photo-wrap { margin-bottom: 0; }
+  .hero .badge-card, .hero .ids { display: none; }
+  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.4rem); margin: 8px 0 10px; }
+  .hero .eyebrow { font-size: 11px; }
+  .hero .lead { font-size: 16px; line-height: 1.5; }
+  .hero .row { margin-top: 18px; }
+  .hero .row .btn { flex: 1 1 auto; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+  .stats strong { font-size: 20px; }
+  .stats span { font-size: 11px; }
+  .reel { padding-block: 0 16px; gap: 8px 12px; }
+  .reel .credit { font-size: 11px; flex-basis: 100%; }
+}
+
+/* Pie de página */
+footer.site-foot { background: #0d1512; color: rgba(255, 255, 255, .72); border-top: 0; padding-block: 56px 28px; font-size: 14px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+@media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot-brand { display: flex; gap: 16px; align-items: flex-start; }
+.foot-brand img { width: 64px; height: auto; flex: none; }
+.foot-brand b { display: block; font: 600 18px/1.3 var(--f-display); color: #fff; margin-bottom: 6px; }
+.foot-brand span { line-height: 1.55; }
+.foot-nav { display: grid; gap: 8px; align-content: start; }
+.foot-label { font: 600 11px/1.3 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: #8fe3c9; margin-bottom: 4px; }
+.foot-nav a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.foot-nav a:hover { color: #fff; text-decoration: underline; }
+.foot-todo { margin-top: 32px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .08); font-size: 13px; }
+.foot-todo b { color: #fff; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; }
+.foot-bottom a { color: rgba(255, 255, 255, .85); text-decoration: none; }
+.foot-bottom a:hover { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .rise { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn, .cover, .leaf { transition: none !important; }
+  .book:hover .cover { transform: none; }
+}
+</style>
+
+<header class="film-hero">
+  <div class="film" id="film" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <nav class="top" aria-label="Secciones">
+    <div class="wrap">
+      <a class="name" href="#inicio">C. F. López Rengifo</a>
+      <ul>
+        <li><a href="#investigaciones">Investigaciones</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#tesis">Tesis</a></li>
+        <li><a href="#trayectoria">Trayectoria</a></li>
+        <li><a href="#formacion">Formación</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="wrap hero" id="inicio">
+    <div>
+      <div class="eyebrow rise">Facultad de Educación · Universidad Nacional del Centro del Perú</div>
+      <h1 class="rise" style="--i:1">Carlos Fernando <span class="grad">López Rengifo</span></h1>
+      <p class="lead rise" style="--i:2">Docente investigador en educación matemática. Forma profesores en la UNCP y estudia cómo mejorar la enseñanza de la matemática en las aulas del Perú.</p>
+      <div class="row rise" style="--i:3">
+        <a class="btn" href="#investigaciones">Leer sus investigaciones</a>
+        <a class="btn soft" href="#proyectos">Ver proyectos</a>
+      </div>
+      <div class="stats rise" style="--i:4">
+        <div><strong id="n-art">8</strong><span>artículos en revistas indexadas</span></div>
+        <div><strong>38</strong><span>tesis asesoradas</span></div>
+        <div><strong>7</strong><span>libros y capítulos</span></div>
+        <div><strong>1987</strong><span>empezó a enseñar en la UNCP</span></div>
+      </div>
+    </div>
+    <div class="portrait rise" style="--i:2">
+      <div class="photo-wrap">
+      <div class="photo" id="photo">
+        <div class="monogram"><b>CL</b><span>Foto pendiente</span></div>
+      </div>
+      <div class="badge-card"><b>Doctor en Ciencias de la Educación</b><span>Investigador RENACYT · CONCYTEC</span></div>
+      </div>
+      <div class="photo-edit" id="photo-edit" hidden>
+        <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="btn sm soft" type="button" id="photo-btn">Subir foto</button>
+      </div>
+      <div class="ids">
+        <span><b>RENACYT</b>P0045636</span>
+        <a href="https://orcid.org/0000-0003-4129-3009" target="_blank" rel="noopener"><b>ORCID</b>0000-0003-4129-3009</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=58168675000" target="_blank" rel="noopener"><b>Scopus</b>58168675000</a>
+        <span><b>WoS</b>A-9773-2019</span>
+      </div>
+      <p class="status" id="photo-status" role="status" style="text-align:center;margin-top:8px"></p>
+    </div>
+  </div>
+  <div class="wrap reel" id="reel">
+    <button class="play" type="button" id="reel-play" aria-label="Pausar las fotos"></button>
+    <div class="bars" id="reel-bars" role="group" aria-label="Fotos de la UNCP"></div>
+    <p class="credit" id="reel-credit" aria-live="polite"></p>
+  </div>
+</header>
+
+<main>
+  <section id="investigaciones">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Biblioteca</div>
+        <h2>Investigaciones publicadas</h2>
+        <p>Ocho artículos en revistas científicas y tres libros publicados por la UNCP. Abre cualquiera para leerlo completo, página por página.</p>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="q" type="search" placeholder="Buscar por título, revista o coautor" aria-label="Buscar investigaciones">
+        </div>
+        <div class="chips" id="years" role="group" aria-label="Filtrar por año"></div>
+      </div>
+      <div id="shelf"><div class="empty">Cargando la biblioteca…</div></div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="proj-head">
+        <div class="sec-head">
+          <div class="eyebrow">Investigación aplicada</div>
+          <h2>Proyectos de investigación</h2>
+          <p>Proyectos que dirigió como investigador principal en la UNCP.</p>
+        </div>
+        <button id="toggle-form" type="button" hidden></button>
+      </div>
+      <form class="uploader" id="form" hidden novalidate style="display:none">
+        <div class="r3">
+          <label for="f-title">Título
+            <input id="f-title" maxlength="200" required placeholder="Ej.: Geometría con material concreto en 2.º de secundaria">
+          </label>
+          <label for="f-kind">Tipo
+            <select id="f-kind">
+              <option>Investigación</option><option>Innovación</option><option>Material didáctico</option>
+              <option>Curso</option><option>Tesis</option><option>Otro</option>
+            </select>
+          </label>
+          <label for="f-years">Periodo
+            <input id="f-years" maxlength="30" placeholder="2025–2026">
+          </label>
+        </div>
+        <label for="f-sum">Descripción
+          <textarea id="f-sum" maxlength="3000" placeholder="Objetivo, participantes, cómo se hizo y qué se encontró."></textarea>
+        </label>
+        <div class="r2">
+          <label for="f-link">Enlace (opcional)
+            <input id="f-link" type="url" maxlength="500" placeholder="https://…">
+          </label>
+          <label for="f-file" id="file-label">Imagen, PDF o video, hasta 20 MB (opcional)
+            <input id="f-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf,video/mp4,video/webm">
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn" id="f-submit" type="submit">Publicar</button>
+          <button class="btn soft" id="f-cancel" type="button">Cancelar</button>
+          <span class="status" id="f-status" role="status"></span>
+        </div>
+      </form>
+      <div id="list"><div class="empty">Cargando proyectos…</div></div>
+    </div>
+  </section>
+
+  <section id="tesis">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Asesoría</div>
+        <h2>Tesis asesoradas</h2>
+        <p>Tesis de licenciatura, maestría y doctorado que asesoró en la UNCP, registradas en el repositorio institucional. Cada título lleva al texto completo.</p>
+      </div>
+      <div class="chips" id="tesis-filter" role="group" aria-label="Filtrar por grado" style="margin-bottom:18px"></div>
+      <ul class="tesis" id="tesis-list"></ul>
+      <button class="btn soft" type="button" id="tesis-more" style="margin-top:18px"></button>
+    </div>
+  </section>
+
+  <section id="trayectoria">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Experiencia</div>
+        <h2>Trayectoria</h2>
+        <p>Más de tres décadas vinculado a la UNCP como docente, investigador y responsable de gestión académica.</p>
+      </div>
+      <div class="cols">
+        <div class="panel">
+          <div class="switch" role="tablist" aria-label="Tipo de experiencia">
+            <button type="button" role="tab" data-t="uncp" aria-selected="true">Docencia</button>
+            <button type="button" role="tab" data-t="gestion" aria-selected="false">Gestión</button>
+            <button type="button" role="tab" data-t="otras" aria-selected="false">Otras instituciones</button>
+          </div>
+          <ul class="timeline" id="timeline" aria-live="polite"></ul>
+        </div>
+        <div class="panel">
+          <h3>Temas de trabajo</h3>
+          <div class="topics">
+            <span>Didáctica de la matemática</span><span>Formación de docentes</span><span>Gestión curricular</span>
+            <span>Evaluación de competencias</span><span>Acreditación de la calidad</span><span>Epistemología de la investigación</span>
+          </div>
+          <h3 style="margin-top:26px">Instituciones</h3>
+          <div class="marks" id="marks"></div>
+          <p class="small" style="margin-top:14px">Logos tomados de Wikimedia Commons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacion">
+    <div class="wrap cols">
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">Grados académicos</div>
+          <h2>Formación</h2>
+        </div>
+        <ul class="degrees">
+          <li><strong>Doctor en Ciencias de la Educación</strong>Universidad Nacional del Centro del Perú</li>
+          <li><strong>Maestro en Ciencias de la Educación</strong>Mención en Evaluación y Acreditación de la Calidad Educativa · Universidad Nacional de Educación Enrique Guzmán y Valle (La Cantuta)</li>
+          <li><strong>Maestro en Educación</strong>Mención en Docencia y Gestión Educativa · Universidad César Vallejo</li>
+          <li><strong>Licenciado en Matemáticas y Física</strong>Universidad Nacional del Centro del Perú</li>
+          <li><strong>Bachiller en Pedagogía y Humanidades, y en Matemáticas y Física</strong>Universidad Nacional del Centro del Perú</li>
+        </ul>
+        <p class="small" style="margin-top:18px">Docente ordinario a tiempo completo. Categoría: asociado desde 2017 según CTI Vitae; el directorio de la UNCP lo registra como auxiliar.</p>
+      </div>
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">Publicaciones</div>
+          <h2>Libros y capítulos</h2>
+        </div>
+        <ul class="books-list">
+          <li><span class="y">2023</span><span>El papel de la educación y el desarrollo de la ciudadanía intercultural en el Perú</span></li>
+          <li><span class="y">2023</span><span>Epistemología aplicada a la investigación pedagógica: una mirada a la realidad universitaria peruana</span></li>
+          <li><span class="y">2022</span><span>Investigación educativa: epistemología, praxis e instrumentos (editor)</span></li>
+          <li><span class="y">2021</span><span>Perfil de egreso: educación superior universitaria</span></li>
+          <li><span class="y">2019</span><span>Red de Investigación de Posgrado en Educación: creación y perspectivas</span></li>
+          <li><span class="y">2015</span><span>Evaluación de competencias matemáticas en Educación Básica Regular</span></li>
+          <li><span class="y">2013</span><span>Estrategias en matemática y comunicación para el II y III ciclo de EBR</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img id="foot-logo" alt="Universidad Nacional del Centro del Perú">
+      <div>
+        <b>Carlos Fernando López Rengifo</b>
+        <span>Docente investigador · Facultad de Educación<br>Universidad Nacional del Centro del Perú · Huancayo, Perú</span>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Pie de página">
+      <span class="foot-label">Portafolio</span>
+      <a href="#investigaciones">Investigaciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#tesis">Tesis asesoradas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#formacion">Formación</a>
+    </nav>
+    <div class="foot-nav">
+      <span class="foot-label">Perfiles académicos</span>
+      <a href="https://orcid.org/0000-0003-4129-3009" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=58168675000" target="_blank" rel="noopener">Scopus</a>
+      <a href="https://repositorio.uncp.edu.pe/" target="_blank" rel="noopener">Repositorio UNCP</a>
+      <span>RENACYT P0045636</span>
+    </div>
+  </div>
+  <div class="wrap" id="todo" hidden>
+    <div class="foot-todo">
+      <b>Pendiente de completar (solo lo ven los editores):</b>
+      correo institucional, sílabos, sesiones de aprendizaje, material didáctico, constancias de evaluación docente, certificados de capacitación y premios.
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Carlos Fernando López Rengifo</span>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<button class="mode-toggle" id="mode-toggle" type="button" hidden aria-pressed="false">Vista pública · Editar</button>
+
+<dialog class="reader" id="reader" aria-labelledby="rd-title">
+  <div class="rd">
+    <div class="rd-top">
+      <div class="wrap">
+        <div class="rd-title"><b id="rd-title"></b><span id="rd-sub"></span></div>
+        <div class="row" style="flex-wrap:nowrap">
+          <button class="btn sm soft" type="button" id="rd-info-btn" aria-expanded="false">Resumen y cita</button>
+          <button class="btn sm" type="button" id="rd-close">Cerrar</button>
+        </div>
+      </div>
+    </div>
+    <div class="rd-stage" id="rd-stage">
+      <button class="navbtn" type="button" id="rd-prev" aria-label="Página anterior"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg></button>
+      <div class="spread" id="rd-spread"></div>
+      <button class="navbtn" type="button" id="rd-next" aria-label="Página siguiente"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg></button>
+      <aside class="rd-side" id="rd-side" hidden></aside>
+    </div>
+    <div class="rd-bottom">
+      <div class="wrap">
+        <div class="pager">
+          <input type="range" id="rd-range" min="0" max="0" value="0" aria-label="Ir a la página">
+          <output id="rd-count"></output>
+          <button class="btn sm soft" type="button" id="rd-zoom" aria-pressed="false">Ampliar</button>
+        </div>
+        <div class="row" id="rd-actions"></div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="datos.js"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const fmt = new Intl.DateTimeFormat("es-PE", { dateStyle: "medium" });
+  const LOCAL = window.PORTAFOLIO || null;
+  const blob = (id) => (LOCAL && LOCAL.assets[id]) || "/_blob/" + encodeURIComponent(id);
+  const isId = (v) => typeof v === "string" && /^[0-9a-f]{32}$/.test(v);
+  const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : null; } catch { return null; } };
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null) n.append(k);
+    return n;
+  }
+
+  // Portada: fotos de la UNCP publicadas en Wikimedia Commons
+  const FILM = [
+    { id: "03bda2fd3fbab44e0a07123aa6548573", place: "Ciudad Universitaria de la UNCP", by: "Julio Pareja Ponce", lic: "CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:UNCP.jpg" },
+    { id: "33b8709b24ccd937323c0d082b1ffa9f", place: "Pabellón de la Ciudad Universitaria", by: "Juankrltos", lic: "CC0", page: "https://commons.wikimedia.org/wiki/File:Uncp_-_Ycrep_Maita_Perez.jpg" },
+    { id: "08512f98eb67d34646788551bea5ae97", place: "La UNCP de noche, Huancayo", by: "Ottocarotto", lic: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:UNCP_Universidad_del_Centro_del_Peru_Huancayo.jpg" },
+  ];
+  const DUR = 7000;
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>';
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
+  let si = 0, playing = !reduce, filmTimer = null;
+  $("#film").replaceChildren(...FILM.map((f, i) => el("div", { class: "slide" + (i % 2 ? " alt" : "") + (i === 0 ? " on" : "") },
+    el("img", { src: blob(f.id), alt: "", loading: i ? "lazy" : "eager" }))));
+  $("#reel-bars").replaceChildren(...FILM.map((f, i) => el("button", { type: "button", "aria-label": `Foto ${i + 1}: ${f.place}`,
+    onclick: () => { showSlide(i); schedule(); } }, el("i"))));
+  $("#reel").style.setProperty("--dur", DUR + "ms");
+  function showSlide(i) {
+    si = (i + FILM.length) % FILM.length;
+    [...$("#film").children].forEach((s, k) => {
+      const on = k === si;
+      if (on) { const im = s.firstChild; im.style.animation = "none"; void im.offsetWidth; im.style.animation = ""; }
+      s.classList.toggle("on", on);
+    });
+    [...$("#reel-bars").children].forEach((b, k) => {
+      b.classList.remove("on", "done"); void b.offsetWidth;
+      if (k < si) b.classList.add("done");
+      if (k === si) b.classList.add("on");
+      b.setAttribute("aria-current", String(k === si));
+    });
+    const f = FILM[si];
+    $("#reel-credit").replaceChildren(el("b", { text: f.place }), " · Foto: ",
+      el("a", { href: f.page, target: "_blank", rel: "noopener" }, `${f.by}, ${f.lic}`), ", Wikimedia Commons");
+  }
+  function schedule() {
+    clearTimeout(filmTimer);
+    if (playing && !document.hidden) filmTimer = setTimeout(() => { showSlide(si + 1); schedule(); }, DUR);
+  }
+  function setPlaying(p) {
+    playing = p;
+    $("#reel").classList.toggle("paused", !p);
+    $("#reel-play").setAttribute("aria-label", p ? "Pausar las fotos" : "Reproducir las fotos");
+    $("#reel-play").innerHTML = p ? ICON_PAUSE : ICON_PLAY;
+    showSlide(si);
+    schedule();
+  }
+  $("#reel-play").addEventListener("click", () => setPlaying(!playing));
+  document.addEventListener("visibilitychange", schedule);
+  setPlaying(playing);
+
+  // Instituciones
+  const LOGOS = [
+    { id: "962eb6af1e06be13a137c8420eb5adff", name: "UNCP", role: "Docente e investigador" },
+    { id: "2fd0be0b9b0d606d7feb515ca80fd491", name: "SINEACE", role: "Evaluador externo" },
+    { id: "44a0d21cd8f1c8d051e27343ba8d76d7", name: "CONCYTEC", role: "Investigador RENACYT" },
+    { id: "05d85cf3d5fb5d471419aeeb2304da06", name: "Universidad Continental", role: "Consultor" },
+    { id: "f40796a4694f97c6960de1f5e3a8cd19", name: "La Cantuta (UNE)", role: "Maestría" },
+    { id: "a8054ec642fdece5a76dcc134f59f4e8", name: "Universidad César Vallejo", role: "Maestría" },
+  ];
+  $("#foot-logo").src = blob(LOGOS[0].id);
+  $("#marks").replaceChildren(...LOGOS.map((l) => el("div", { class: "mark" },
+    el("div", { class: "logo" }, el("img", { src: blob(l.id), alt: l.name, loading: "lazy" })),
+    el("strong", { text: l.name }), el("span", { text: l.role }))));
+
+  // Tesis asesoradas: año, grado, título, autores, enlace al repositorio de la UNCP
+  const TESIS = [["2026", "Licenciatura", "Flipped classroom y aprendizaje de funciones cuadráticas en el cuarto de secundaria de la I.E.P Einstein y la I.E.P Emanuel", "Elmacel Miguel Valverde y Leidy Diana Ramos Astuhuaman", "http://hdl.handle.net/20.500.12894/14319"], ["2026", "Licenciatura", "El manual de aprendizaje autónomo y guiado en el nivel de logro de estudiantes del segundo grado de secundaria de la institución educativa Manuel Gonzales Prada de Pichanaqui", "Anita Flori Lozano Fernández", "http://hdl.handle.net/20.500.12894/15450"], ["2026", "Licenciatura", "Aprendizaje Cooperativo y Autoeficacia Matemática en Estudiantes de Secundaria de El Tambo – Huancayo", "Johan Fritz Romero Baldeon y David Harold Romero Lopez", "http://hdl.handle.net/20.500.12894/13847"], ["2025", "Maestría", "Talleres de fortalecimiento de habilidades de manejo y mantenimiento de infraestructura tecnológica en profesores de innovación pedagógica – UGEL Chupaca", "Juan Carlos Ganoza Gutarra", "http://hdl.handle.net/20.500.12894/13679"], ["2024", "Maestría", "Soporte institucional y proceso de enseñanza aprendizaje en la Universidad Continental – Huancayo, desde la percepción de los estudiantes", "Samuel Bernedo Corrales Sumiri", "http://hdl.handle.net/20.500.12894/11970"], ["2024", "Doctorado", "Estrategias de enseñanza VAK y habilidades técnicas en educación para el trabajo en la Institución Educativa Virgen de Fátima - Huancayo", "Marysol Matos Ascue", "http://hdl.handle.net/20.500.12894/11395"], ["2024", "Maestría", "Clima familiar y logro de competencias en estudiantes de educación secundaria del distrito de Nuevo Occoro – Huancavelica", "Cecilia Rut Asto Manrique", "http://hdl.handle.net/20.500.12894/10402"], ["2024", "Licenciatura", "Análisis del perfil de egreso de formación inicial docente del MINEDU por los profesores contratados de la UGEL Tayacaja", "Gerson Huver Barrientos Chávez", "http://hdl.handle.net/20.500.12894/11075"], ["2024", "Licenciatura", "Ansiedad matemática y estilos de aprendizaje de la Facultad de Educación de la Universidad Nacional del Centro del Perú - 2023", "Juan Carlos Gaspar Gomez", "http://hdl.handle.net/20.500.12894/11566"], ["2023", "Maestría", "Modelos de evaluación del logro del perfil de egreso en las facultades de Educación de la Región Centro del Perú", "Arturo Manuel Vizcarra Gavilán", "http://hdl.handle.net/20.500.12894/12235"], ["2023", "Doctorado", "Evaluación formativa por docentes del nivel primaria-Huancayo. Diagnóstico y propuesta", "Leidy Yamira Carrera Travezaño", "http://hdl.handle.net/20.500.12894/9477"], ["2023", "Licenciatura", "Estrategia de Album-Matic para mejorar el nivel de logro en matemática en estudiantes del primero de secundaria de La I.E. San Vicente De Paul – Jauja", "David José Siuce Huatuco", "http://hdl.handle.net/20.500.12894/10408"], ["2022", "Licenciatura", "TIC en los docentes de la Facultad de Educación de la Universidad Nacional del Centro del Perú", "Erick Luis Villanueva Capcha", "http://hdl.handle.net/20.500.12894/8338"], ["2022", "Maestría", "Software Matlab y aprendizaje de las aplicaciones de la integral definida en estudiantes del Instituto Tecnológico San Pedro, Huancayo", "Javier Eduardo Hospina De La Calle", "http://hdl.handle.net/20.500.12894/9205"], ["2022", "Doctorado", "Gestión educativa en redes, comunicación y efectividad del servicio educativo en instituciones educativas de la provincia Huancayo", "Leonor Teodora Laime Córdova", "http://hdl.handle.net/20.500.12894/8275"], ["2022", "Maestría", "Desempeño directivo y gestión educativa en instituciones educativas en el distrito de El Tambo - Huancayo", "David Angel Izaguirre Villar", "http://hdl.handle.net/20.500.12894/8508"], ["2022", "Maestría", "Comprensión lectora y pensamiento lógico matemático en estudiantes de secundaria de Pangoa", "Elva Rose Presentación Oscanoa", "http://hdl.handle.net/20.500.12894/9305"], ["2021", "Doctorado", "Presencia paterna e inteligencia emocional de los estudiantes del VII ciclo de EBR de la ciudad de Tarma", "Eduardo Laurente Condori", "http://hdl.handle.net/20.500.12894/7439"], ["2021", "Maestría", "Liderazgo directivo y desempeño docente en instituciones educativas JEC de la UGEL Concepción", "Guadalupe Cristina Ore Porras", "http://hdl.handle.net/20.500.12894/7626"], ["2021", "Maestría", "Inteligencia emocional y afrontamiento de estrés en docentes de instituciones emblemáticas de la UGEL Huancayo", "Hela Vasti Hualcas Gala", "http://hdl.handle.net/20.500.12894/6770"], ["2021", "Doctorado", "Estrategias de resolución de problemas y aprendizaje matemático en estudiantes de secundaria de Chupaca", "Roque Luis Vera Rojas", "http://hdl.handle.net/20.500.12894/6944"], ["2021", "Maestría", "Estrategia Polya y capacidad de resolución de problemas matemáticos en estudiantes del segundo grado Chupaca.", "Rocío Latour Toro", "http://hdl.handle.net/20.500.12894/7553"], ["2021", "Maestría", "Estilos de liderazgo y clima organizacional en instituciones educativas públicas de primaria del distrito de Concepción", "Rosario Miriam Zuñiga Alanya", "http://hdl.handle.net/20.500.12894/6954"], ["2021", "Doctorado", "Educación Remota y Logro de Aprendizaje Matemático en Estudiantes de Secundaria - Tarma", "Helen Rocío Olivares Chávez", "http://hdl.handle.net/20.500.12894/8605"], ["2021", "Maestría", "Competencias del área matemática en estudiantes del sexto grado del distrito de Jauja", "Adilson Alexander Manyari Camarena", "http://hdl.handle.net/20.500.12894/7674"], ["2021", "Maestría", "Actitud hacia la matemática y logro de la competencia resuelve problemas de cantidad en estudiantes de secundaria - Pangoa", "Rossil Daniel Marcelo Alania", "http://hdl.handle.net/20.500.12894/7492"], ["2021", "Maestría", "ABP y resolución de problemas de cantidad, en estudiantes de secundaria del distrito de El Tambo", "Freddy Raúl Ataypoma Peñaloza", "http://hdl.handle.net/20.500.12894/7173"], ["2020", "Maestría", "Clima organizacional y relaciones personales en instituciones educativas estatales del nivel secundario del distrito de Pangoa", "Alfredo Luis Lizano Díaz", "http://hdl.handle.net/20.500.12894/7003"], ["2020", "Maestría", "Autonomía y resolución de problemas de matemática en estudiantes del cuarto grado de primaria del distrito de Chilca", "Paloma Roselin Collantes Castañeda", "http://hdl.handle.net/20.500.12894/8430"], ["2019", "Maestría", "Mapa mental y desarrollo de la comprensión lectora en estudiantes universitarios de la provincia de Huancayo.", "Olaya Avilez Liliana", "http://hdl.handle.net/20.500.12894/5724"], ["2019", "Doctorado", "Clima organizacional y gestión pedagógica en las instituciones educativas de la región de Huancavelica", "Edward Dick Pichiule Fernández", "http://hdl.handle.net/20.500.12894/6765"], ["2018", "Maestría", "Naipes Frac y resolución de problemas en estudiantes del segundo de secundaria de Huaricolca - Tarma", "Helen Rocío Olivares Chávez", "http://hdl.handle.net/20.500.12894/5279"], ["2017", "Maestría", "El ABP en el aprendizaje de estadística en las instituciones educativas de Tayacaja-2014", "Magaly Cabezas Rutti", "http://hdl.handle.net/20.500.12894/4252"], ["2016", "Doctorado", "Sistema de gestión de la evaluación de los resultados de aprendizaje para la acreditación internacional de una carrera universitaria", "Fernando Pablo Ñaupari Rafael", "http://hdl.handle.net/20.500.12894/4160"], ["2016", "Maestría", "Juegosmat y capacidades matemáticas en estudiantes del tercer grado de San Luis de Shuaro", "Delia Mazeli Salvador Orihuela", "http://hdl.handle.net/20.500.12894/6149"], ["2015", "Licenciatura", "Situaciones didácticas y el rendimiento académico en tópicos de geometría analítica en estudiantes del quinto grado de educación secundaria de la Ie Túpac Amaru de Huancayo", "Erasmo Ñahui Pino y Percy Rol Reyes Salvador", "http://hdl.handle.net/20.500.12894/2555"], ["2014", "Licenciatura", "La inteligencia lógico matemática y el dominio afectivo en los estudiantes de la institución educativa 6 de Agosto de la provincia de Junín 2014", "Elizabeth Bautista Aguilera y Soledad Del Pilar Tueros Cajachagua", "http://hdl.handle.net/20.500.12894/2543"], ["2011", "Licenciatura", "Aplicación del wiki como recurso para desarrollar las capacidades de resolución de problemas y comunicación matemática en los estudiantes de cuarto grado de Educación Secundaria del c. E. P. G. “Rosa de Lima” – San Jerónimo", "José Miguel Alayo Berrios", "http://hdl.handle.net/20.500.12894/2527"]];
+  let tesisLevel = "Todas", tesisAll = false;
+  function renderTesis() {
+    const levels = ["Todas", "Doctorado", "Maestría", "Licenciatura"];
+    $("#tesis-filter").replaceChildren(...levels.map((l) => el("button", { type: "button", class: "chip", "aria-pressed": String(tesisLevel === l),
+      onclick: () => { tesisLevel = l; tesisAll = false; renderTesis(); } }, `${l} · ${l === "Todas" ? TESIS.length : TESIS.filter((t) => t[1] === l).length}`)));
+    const list = TESIS.filter((t) => tesisLevel === "Todas" || t[1] === tesisLevel);
+    const shown = tesisAll ? list : list.slice(0, 10);
+    $("#tesis-list").replaceChildren(...shown.map(([y, lv, title, who, url]) => el("li", {},
+      el("span", { class: "y", text: y }),
+      el("div", {}, el("a", { href: url, target: "_blank", rel: "noopener", text: title }), el("span", { class: "who", text: `${who} · ${lv}` })))));
+    $("#tesis-more").hidden = tesisAll || list.length <= 10;
+    $("#tesis-more").textContent = `Ver las ${list.length} tesis`;
+  }
+  $("#tesis-more").addEventListener("click", () => { tesisAll = true; renderTesis(); });
+  renderTesis();
+
+  // Trayectoria
+  const TIMES = {
+    uncp: [["1987–1994", "Docente contratado"], ["2007–2017", "Docente ordinario, categoría auxiliar"], ["2007–hoy", "Docente investigador"], ["2017–hoy", "Docente ordinario, categoría asociado"], ["2011–2026", "Asesoró 38 tesis: 10 de licenciatura, 20 de maestría y 8 de doctorado"]],
+    gestion: [["2018–2019", "Director de la Unidad de Posgrado"], ["2017–2019", "Presidente de la Comisión de Gestión Curricular"], ["2017–2019", "Coordinador de Escuela Académico Profesional"], ["2015–2017", "Miembro de la Comisión de Gestión de Calidad"], ["2014–2017", "Presidente del Comité de Acreditación"]],
+    otras: [["2014–hoy", "Evaluador externo del SINEACE"], ["2016–hoy", "Consultor de la Universidad Continental"]],
+  };
+  function showTime(k) {
+    $("#timeline").replaceChildren(...TIMES[k].map(([y, t]) => el("li", {}, el("span", { class: "y", text: y }), el("span", { text: t }))));
+    document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.t === k)));
+  }
+  document.querySelectorAll(".switch button").forEach((b) => b.addEventListener("click", () => showTime(b.dataset.t)));
+  showTime("uncp");
+
+  // Estado compartido
+  let db = null, user = null, assets = null, me = null, canEdit = false, isEditor = false, editMode = false, readOnly = false, dbMissing = false, localMode = false;
+  let items = [], comments = [], loaded = false, confirmDel = null, yearFilter = "Todos", query = "";
+  const expanded = new Set(), drafts = new Map();
+  const isArt = (p) => p.kind === "Artículo" || p.kind === "Libro";
+  const articles = () => items.filter(isArt);
+  const projects = () => items.filter((p) => !isArt(p));
+
+  // Biblioteca
+  function renderYears() {
+    const ys = [...new Set(articles().map((a) => a.years).filter(Boolean))].sort().reverse();
+    $("#years").replaceChildren(...["Todos", ...ys].map((y) => el("button", { type: "button", class: "chip", "aria-pressed": String(yearFilter === y),
+      onclick: () => { yearFilter = y; renderShelf(); } }, y)));
+  }
+  function renderShelf() {
+    renderYears();
+    const box = $("#shelf");
+    if (dbMissing) { box.replaceChildren(el("div", { class: "empty" }, "La biblioteca se carga al abrir esta página en claude.ai.")); return; }
+    if (!loaded) return;
+    const q = norm(query);
+    const list = articles().filter((a) => (yearFilter === "Todos" || a.years === yearFilter) &&
+      (!q || norm([a.title, a.journal, a.authors, a.abstract].join(" ")).includes(q)));
+    $("#n-art").textContent = String(articles().filter((a) => a.kind === "Artículo").length || 8);
+    if (!list.length) { box.replaceChildren(el("div", { class: "empty" }, "Ninguna investigación coincide con la búsqueda.")); return; }
+    box.replaceChildren(el("div", { class: "shelf" }, list.map((a) => {
+      const coverId = isId(a.coverId) ? a.coverId : (Array.isArray(a.pages) && isId(a.pages[0]) ? a.pages[0] : null);
+      return el("button", { type: "button", class: "book", onclick: () => openReader(a.id), "aria-label": `Leer: ${a.title}` },
+        el("div", { class: "cover" }, coverId ? el("img", { src: blob(coverId), alt: "", loading: "lazy" }) : null, el("span", { class: "open-tag" }, "Leer")),
+        el("div", { class: "meta" }, el("b", { text: a.years || "" }), el("span", { text: a.kind === "Libro" ? "Libro · " + (a.journal || "") : (a.journal || "") })),
+        el("h3", { text: a.title || "" }));
+    })));
+  }
+  $("#q").addEventListener("input", (e) => { query = e.target.value; renderShelf(); });
+
+  // Lector tipo libro
+  const dlg = $("#reader");
+  let cur = null, pos = 0, busy = false;
+  let zoomed = false;
+  const spreadMode = () => innerWidth >= 900 && !zoomed;
+  const localPages = () => (cur && LOCAL && LOCAL.bookPages && LOCAL.bookPages[cur.id]) || null;
+  let pdfDoc = null, pdfFor = null, pdfjsReady = null, pdfLoading = null;
+  const pdfCache = new Map();
+  const nPages = () => !cur ? 0 : Array.isArray(cur.pages) ? cur.pages.length : localPages() ? localPages().length : (pdfDoc && pdfFor === cur.id ? pdfDoc.numPages : 0);
+  const usesPdf = () => cur && !Array.isArray(cur.pages) && !localPages() && isId(cur.fileId);
+  function loadPdfJs() {
+    if (!pdfjsReady) pdfjsReady = new Promise((res, rej) => {
+      const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+      const add = (src, next) => { const s = document.createElement("script"); s.src = base + src; s.onload = next; s.onerror = rej; document.head.append(s); };
+      add("pdf.worker.min.js", () => add("pdf.min.js", () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js"; res(); }));
+    });
+    return pdfjsReady;
+  }
+  async function loadPdf() {
+    const id = cur.id, url = blob(cur.fileId);
+    if (pdfDoc && pdfFor === id) return pdfDoc;
+    if (!pdfLoading || pdfLoading.id !== id) pdfLoading = { id, p: (async () => {
+      await loadPdfJs();
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = new Uint8Array(await res.arrayBuffer());
+      const d = await window.pdfjsLib.getDocument({ data, isEvalSupported: false, disableFontFace: false }).promise;
+      pdfDoc = d; pdfFor = id; return d;
+    })() };
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("tiempo agotado")), 45000));
+    return Promise.race([pdfLoading.p, timeout]).catch((e) => { console.error("[lector] PDF", e); pdfLoading = null; throw e; });
+  }
+  function pdfPage(i) {
+    const key = cur.id + ":" + i;
+    if (!pdfCache.has(key)) pdfCache.set(key, (async () => {
+      const d = await loadPdf(), pg = await d.getPage(i + 1);
+      const vp = pg.getViewport({ scale: 1000 / pg.getViewport({ scale: 1 }).width });
+      const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+      await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      return await new Promise((r) => c.toBlob((b) => r(URL.createObjectURL(b)), "image/jpeg", 0.85));
+    })());
+    return pdfCache.get(key);
+  }
+  function pageSrc(i) {
+    if (Array.isArray(cur.pages)) return blob(cur.pages[i]);
+    if (localPages()) return localPages()[i];
+    return pdfPage(i);
+  }
+  // En doble página: posición 0 = portada sola a la derecha; posición k = páginas 2k-1 y 2k.
+  const maxPos = () => Math.max(0, spreadMode() ? Math.ceil((nPages() - 1) / 2) : nPages() - 1);
+  const spreadOf = (k) => spreadMode() ? [k === 0 ? null : 2 * k - 1, 2 * k] : [k];
+  const pgImg = (i) => {
+    if (i == null || i >= nPages()) return null;
+    const img = el("img", { alt: `Página ${i + 1}` }), s = pageSrc(i);
+    if (typeof s === "string") img.src = s; else s.then((u) => { img.src = u; }, () => {});
+    return img;
+  };
+
+  function sizeSpread() {
+    const st = $("#rd-stage"), sp = $("#rd-spread");
+    const narrow = innerWidth < 700;
+    const h = st.clientHeight - (narrow ? 16 : 36), w = Math.min(st.clientWidth, innerWidth) - (narrow ? 12 : 140);
+    const n = spreadMode() ? 2 : 1;
+    const ph = Math.max(200, Math.min(h, (w / n) / 0.74));
+    sp.style.height = ph + "px";
+  }
+  function drawSpread() {
+    const sp = $("#rd-spread");
+    const idx = spreadOf(pos);
+    if (spreadMode()) {
+      const [l, r] = idx;
+      sp.replaceChildren(
+        el("div", { class: "pg left" + (l == null ? " blank" : "") }, pgImg(l)),
+        el("div", { class: "pg right" + (r == null || r >= nPages() ? " blank" : "") }, pgImg(r)));
+    } else sp.replaceChildren(el("div", { class: "pg single" }, pgImg(idx[0])));
+    const total = nPages();
+    const shown = idx.filter((i) => i != null && i < total).map((i) => i + 1);
+    $("#rd-count").value = $("#rd-count").textContent = shown.length ? `Página ${shown.join("–")} de ${total}` : (usesPdf() ? "Cargando el libro…" : "");
+    $("#rd-range").max = String(maxPos()); $("#rd-range").value = String(pos);
+    $("#rd-prev").disabled = pos <= 0; $("#rd-next").disabled = pos >= maxPos();
+    // Precarga de las páginas vecinas
+    [...spreadOf(Math.min(pos + 1, maxPos())), ...spreadOf(Math.max(pos - 1, 0))].forEach((i) => { if (i != null && i < total) { const s = pageSrc(i); if (typeof s === "string") new Image().src = s; } });
+  }
+  function turn(dir) {
+    const next = pos + dir;
+    if (busy || next < 0 || next > maxPos()) return;
+    if (reduce || !spreadMode()) { pos = next; drawSpread(); $("#rd-stage").scrollTop = 0; return; }
+    busy = true;
+    const sp = $("#rd-spread"), [l, r] = spreadOf(pos), [nl, nr] = spreadOf(next);
+    const leaf = el("div", { class: "leaf " + (dir > 0 ? "fwd" : "back") },
+      el("div", { class: "f" }, pgImg(dir > 0 ? r : l)), el("div", { class: "b" }, pgImg(dir > 0 ? nl : nr)));
+    // Debajo del pliego queda la página que aparece al terminar el giro
+    const under = sp.children[dir > 0 ? 1 : 0];
+    under.replaceChildren(...[pgImg(dir > 0 ? nr : nl)].filter(Boolean));
+    under.classList.toggle("blank", (dir > 0 ? nr : nl) == null || (dir > 0 ? nr : nl) >= nPages());
+    leaf.style.height = sp.style.height;
+    sp.append(leaf);
+    requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = `rotateY(${dir > 0 ? -180 : 180}deg)`; }));
+    const done = () => { pos = next; busy = false; drawSpread(); };
+    leaf.addEventListener("transitionend", done, { once: true });
+    setTimeout(() => { if (busy) done(); }, 1000);
+  }
+  function cite(a) {
+    const link = safeUrl(a.link || "");
+    return `${a.authors || "López Rengifo, C. F."} (${a.years}). ${a.title}. ${a.journal}${a.ref ? ", " + a.ref : ""}.${link ? " " + link : ""}`;
+  }
+  function renderSide() {
+    const side = $("#rd-side");
+    if (side.hidden || !cur) return;
+    const a = document.activeElement, fid = a && side.contains(a) ? a.id : null;
+    const c = cite(cur);
+    side.replaceChildren(
+      el("h3", { text: "Resumen" }),
+      el("p", { class: "muted", text: cur.abstract || "Sin resumen." }),
+      el("div", {}, el("div", { class: "small", style: "margin-bottom:6px" }, "Cómo citar (APA)"), el("div", { class: "cite", text: c }),
+        el("div", { class: "row", style: "margin-top:8px" },
+          el("button", { type: "button", class: "btn sm soft", onclick: (e) => copyText(c, e.currentTarget) }, "Copiar cita"))),
+      );
+    if (fid) { const n = document.getElementById(fid); if (n) n.focus({ preventScroll: true }); }
+    fillPeople();
+  }
+  function copyText(text, btn) {
+    const ok = () => { btn.textContent = "Copiada"; setTimeout(() => (btn.textContent = "Copiar cita"), 1800); };
+    try { navigator.clipboard.writeText(text).then(ok, () => selectCite(btn)); } catch { selectCite(btn); }
+  }
+  function selectCite(btn) { const n = btn.closest("div").previousElementSibling; const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selecciona y copia"; }
+
+  function openReader(id) {
+    cur = items.find((p) => p.id === id);
+    if (!cur) return;
+    pos = 0;
+    $("#rd-title").textContent = cur.title || "";
+    $("#rd-sub").textContent = [cur.journal, cur.ref, cur.years].filter(Boolean).join(" · ");
+    const acts = [];
+    if (isId(cur.fileId)) acts.push(el("a", { class: "btn sm soft", href: blob(cur.fileId), target: "_blank", rel: "noopener" }, "Abrir PDF"));
+    const link = safeUrl(cur.link || "");
+    if (link) acts.push(el("a", { class: "btn sm soft", href: link, target: "_blank", rel: "noopener" }, "Ver en la revista"));
+    $("#rd-actions").replaceChildren(...acts);
+    $("#rd-side").hidden = true; $("#rd-info-btn").setAttribute("aria-expanded", "false");
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.body.style.overflow = "hidden";
+    sizeSpread(); drawSpread();
+    if (usesPdf()) {
+      const id = cur.id;
+      $("#rd-count").textContent = "Cargando el libro…";
+      loadPdf().then(() => { if (cur && cur.id === id) drawSpread(); },
+        () => { if (cur && cur.id === id) $("#rd-count").textContent = "No se pudo abrir el libro aquí. Usa «Abrir PDF»."; });
+    }
+  }
+  function closeReader() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener("close", () => { document.body.style.overflow = ""; cur = null; setZoom(false); });
+  function setZoom(on) {
+    const first = cur ? (spreadOf(pos).find((i) => i != null) ?? 0) : 0;
+    zoomed = on;
+    $("#rd-zoom").setAttribute("aria-pressed", String(on));
+    $("#rd-zoom").textContent = on ? "Ajustar a la pantalla" : "Ampliar";
+    $("#rd-stage").classList.toggle("zoomed", on);
+    if (!cur) return;
+    lastMode = spreadMode();
+    pos = spreadMode() ? Math.ceil(first / 2) : first;
+    sizeSpread(); drawSpread();
+    $("#rd-stage").scrollTop = 0;
+  }
+  $("#rd-zoom").addEventListener("click", () => setZoom(!zoomed));
+  $("#rd-close").addEventListener("click", closeReader);
+  $("#rd-prev").addEventListener("click", () => turn(-1));
+  $("#rd-next").addEventListener("click", () => turn(1));
+  $("#rd-range").addEventListener("input", (e) => { pos = +e.target.value; drawSpread(); });
+  $("#rd-info-btn").addEventListener("click", (e) => {
+    const side = $("#rd-side"); side.hidden = !side.hidden;
+    e.currentTarget.setAttribute("aria-expanded", String(!side.hidden)); renderSide();
+  });
+  dlg.addEventListener("keydown", (e) => {
+    if (e.target.closest("textarea, input")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+  });
+  // Deslizar o tocar el borde de la página para pasarla
+  let tx = null, swiped = false;
+  $("#rd-spread").addEventListener("pointerdown", (e) => { tx = e.clientX; swiped = false; });
+  $("#rd-spread").addEventListener("pointerup", (e) => {
+    if (!zoomed && tx != null && Math.abs(e.clientX - tx) > 50) { swiped = true; turn(e.clientX < tx ? 1 : -1); }
+    tx = null;
+  });
+  $("#rd-spread").addEventListener("click", (e) => {
+    if (zoomed) return;
+    if (swiped) { swiped = false; return; }
+    const r = e.currentTarget.getBoundingClientRect();
+    turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
+  });
+  let lastMode = spreadMode();
+  addEventListener("resize", () => {
+    if (!dlg.open) return;
+    const m = spreadMode();
+    if (m !== lastMode) { const first = spreadOf(pos).find((i) => i != null) ?? 0; pos = m ? Math.ceil(first / 2) : first; lastMode = m; }
+    sizeSpread(); drawSpread();
+  });
+
+  // Comentarios (para artículos y proyectos)
+  function thread(p) {
+    const cs = comments.filter((c) => c.projectId === p.id);
+    const taId = "c-" + p.id;
+    let composer;
+    if (dbMissing) composer = el("p", { class: "note" }, "Los comentarios se cargan al abrir esta página en claude.ai.");
+    else if (localMode) composer = el("p", { class: "note" }, "Los comentarios funcionan en la versión publicada en claude.ai.");
+    else if (readOnly) composer = el("p", { class: "note" }, "Para comentar necesitas iniciar sesión con acceso de colaborador a esta página.");
+    else composer = el("form", { class: "composer", onsubmit: (e) => postComment(e, p.id) },
+      el("label", { for: taId }, "Escribe un comentario"),
+      Object.assign(el("textarea", { id: taId, maxlength: "2000", placeholder: "Una pregunta, una idea o un aporte para el autor", oninput: (e) => drafts.set(p.id, e.target.value) }), { value: drafts.get(p.id) || "" }),
+      el("div", { class: "row" }, el("button", { class: "btn sm", type: "submit" }, "Publicar comentario"), el("span", { class: "status", role: "status" })));
+    return el("div", { class: "thread" },
+      cs.length ? cs.map((c) => el("div", { class: "comment" },
+        el("img", { alt: "", "data-avatar": c.author || "" }),
+        el("div", {},
+          el("div", { class: "c-head" },
+            el("b", { "data-uid": c.author || "" }, c.author ? "…" : "Anónimo"),
+            el("span", { text: c.createdAt ? fmt.format(new Date(c.createdAt)) : "" }),
+            (!readOnly && db && ((me && c.author === me) || canEdit)) ? el("button", { type: "button", class: "lb", onclick: () => db.doc("comments/" + c.id).delete().catch(() => {}) }, "Borrar") : null),
+          el("p", { text: c.text || "" }))))
+      : el("p", { class: "small" }, "Todavía no hay comentarios."),
+      composer);
+  }
+  async function postComment(e, projectId) {
+    e.preventDefault();
+    const f = e.currentTarget, ta = f.querySelector("textarea"), btn = f.querySelector("button"), st = f.querySelector(".status");
+    const text = ta.value.trim();
+    if (!text) { st.textContent = "Escribe algo antes de publicar."; return; }
+    btn.disabled = true; st.textContent = "Publicando…";
+    try { await db.collection("comments").add({ projectId, text, author: me, createdAt: Date.now() }); drafts.delete(projectId); ta.value = ""; st.textContent = ""; }
+    catch (err) { writeError(err, st); }
+    finally { btn.disabled = false; }
+  }
+  function writeError(err, st) {
+    st.classList.add("err");
+    if (err && err.code === "invalid_argument") { readOnly = true; st.textContent = "Tu acceso no permite publicar en esta página."; applyAccess(); }
+    else if (err && err.code === "quota_exceeded") st.textContent = "La página llegó a su límite de espacio. Avisa al propietario.";
+    else st.textContent = "No se pudo guardar. Revisa tu conexión e inténtalo otra vez.";
+  }
+  async function fillPeople() {
+    if (!user) return;
+    const nodes = [...document.querySelectorAll("[data-uid],[data-avatar]")];
+    const ids = [...new Set(nodes.map((n) => n.dataset.uid || n.dataset.avatar).filter(Boolean))];
+    if (!ids.length) return;
+    const ps = await user.profiles(ids);
+    for (const n of nodes) {
+      const id = n.dataset.uid || n.dataset.avatar, p = id && ps[id];
+      if (n.dataset.uid !== undefined) n.textContent = p ? (p.isMe ? "Tú" : (p.name || "Alguien")) : "Anónimo";
+      else if (p) n.src = p.avatarUrl;
+    }
+  }
+
+  // Proyectos
+  function projCard(p) {
+    const cs = comments.filter((c) => c.projectId === p.id);
+    const open = expanded.has(p.id);
+    const t = p.fileType || "";
+    let media = null;
+    if (isId(p.fileId) && t.startsWith("image/")) media = el("div", { class: "media" }, Object.assign(el("img", { src: blob(p.fileId), alt: "", loading: "lazy" }), { onerror() { this.parentElement.remove(); } }));
+    else if (isId(p.fileId) && t.startsWith("video/")) media = el("div", { class: "media" }, el("video", { src: blob(p.fileId), controls: true, preload: "metadata" }));
+    const links = [];
+    if (isId(p.fileId) && !/^(image|video)\//.test(t)) links.push(el("a", { href: blob(p.fileId), target: "_blank", rel: "noopener" }, `Abrir ${p.fileName || "archivo"}`));
+    const link = safeUrl(p.link || "");
+    if (link) links.push(el("a", { href: link, target: "_blank", rel: "noopener" }, "Abrir enlace"));
+    const mine = me && p.author === me;
+    return el("article", { class: "card" },
+      media,
+      el("div", { class: "top" }, el("span", { class: "kind", text: p.kind || "Otro" }), el("span", { class: "yr", text: p.years || "" })),
+      el("h3", { text: p.title || "Sin título" }),
+      p.summary ? el("p", { text: p.summary }) : null,
+      links.length ? el("div", { class: "links" }, links) : null,
+      el("div", { class: "small" }, p.author ? ["Agregado por ", el("span", { "data-uid": p.author }, "…")] : (p.role || "Investigador principal")),
+      el("div", { class: "bar" },
+        el("span"),
+        (!readOnly && db && (mine || canEdit)) ? el("button", { type: "button", class: "lb", onclick: () => { confirmDel = p.id; renderProjects(); } }, "Eliminar") : null),
+      confirmDel === p.id ? el("div", { class: "confirm" },
+        el("span", {}, "¿Eliminar el proyecto y sus comentarios?"),
+        el("button", { type: "button", class: "btn sm danger", onclick: (e) => removeProject(p, e.currentTarget) }, "Eliminar"),
+        el("button", { type: "button", class: "btn sm soft", onclick: () => { confirmDel = null; renderProjects(); } }, "Cancelar")) : null,
+      null);
+  }
+  function renderProjects() {
+    const a = document.activeElement, fid = a && a.id;
+    const sel = fid && "selectionStart" in a ? [a.selectionStart, a.selectionEnd] : null;
+    const box = $("#list");
+    if (dbMissing) box.replaceChildren(el("div", { class: "empty" }, "Los proyectos se cargan al abrir esta página en claude.ai."));
+    else if (!loaded) return;
+    else if (!projects().length) box.replaceChildren(el("div", { class: "empty" }, "Todavía no hay proyectos."));
+    else box.replaceChildren(el("div", { class: "grid" }, projects().map(projCard)));
+    if (fid) { const n = document.getElementById(fid); if (n && n !== document.activeElement && box.contains(n)) { n.focus({ preventScroll: true }); if (sel) try { n.setSelectionRange(...sel); } catch {} } }
+    fillPeople();
+  }
+  async function removeProject(p, btn) {
+    btn.disabled = true;
+    try {
+      for (const c of comments.filter((c) => c.projectId === p.id)) await db.doc("comments/" + c.id).delete();
+      await db.doc("projects/" + p.id).delete();
+      if (isId(p.fileId) && assets) assets.delete(p.fileId).catch(() => {});
+      confirmDel = null;
+    } catch { btn.disabled = false; btn.textContent = "No se pudo eliminar"; }
+  }
+
+  $("#toggle-form").addEventListener("click", () => { const f = $("#form"); f.hidden = !f.hidden; if (!f.hidden) $("#f-title").focus(); });
+  $("#f-cancel").addEventListener("click", () => { $("#form").hidden = true; });
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = $("#f-status"); st.classList.remove("err");
+    const fail = (m) => { st.textContent = m; st.classList.add("err"); };
+    const title = $("#f-title").value.trim(), linkRaw = $("#f-link").value.trim();
+    const file = assets ? $("#f-file").files[0] : null;
+    if (!title) { fail("Escribe un título."); $("#f-title").focus(); return; }
+    if (linkRaw && !safeUrl(linkRaw)) return fail("El enlace debe empezar con http:// o https://");
+    if (file && file.size > 20 * 1024 * 1024) return fail("El archivo pesa más de 20 MB. Comprímelo o comparte un enlace.");
+    const btn = $("#f-submit"); btn.disabled = true;
+    try {
+      const row = { title, kind: $("#f-kind").value, years: $("#f-years").value.trim(), summary: $("#f-sum").value.trim(), link: linkRaw ? safeUrl(linkRaw) : "", author: me, createdAt: Date.now() };
+      if (file) {
+        st.textContent = "Subiendo archivo…";
+        try { const up = await assets.upload(file); Object.assign(row, { fileId: up.id, fileType: up.contentType, fileName: file.name.slice(0, 120) }); }
+        catch (err) {
+          const m = { too_large: "El archivo supera los 20 MB.", unsupported_type: "Ese tipo de archivo no se admite. Usa imagen, PDF o video MP4/WebM.", quota_or_state: "Se llenó el espacio para archivos de esta página.", rate_limited: "Demasiadas subidas seguidas. Espera un momento." };
+          return fail(m[err && err.code] || "No se pudo subir el archivo. Inténtalo otra vez.");
+        }
+      }
+      st.textContent = "Publicando…";
+      await db.collection("projects").add(row);
+      $("#form").reset(); $("#form").hidden = true; st.textContent = "";
+    } catch (err) { writeError(err, st); }
+    finally { btn.disabled = false; }
+  });
+
+  // Foto del docente (solo editores pueden cambiarla)
+  function renderPhoto(id) {
+    const box = $("#photo");
+    if (isId(id)) {
+      const img = el("img", { src: blob(id), alt: "Carlos Fernando López Rengifo" });
+      img.addEventListener("error", () => renderPhoto(null));
+      box.replaceChildren(img);
+      $("#photo-btn").textContent = "Cambiar foto";
+    } else box.replaceChildren(el("div", { class: "monogram" }, el("b", {}, "CL"), el("span", {}, "Foto pendiente")));
+  }
+  $("#mode-toggle").addEventListener("click", (e) => {
+    editMode = !editMode;
+    canEdit = isEditor && editMode;
+    e.currentTarget.setAttribute("aria-pressed", String(editMode));
+    e.currentTarget.textContent = editMode ? "Modo edición · Ver como público" : "Vista pública · Editar";
+    applyAccess();
+  });
+  $("#photo-btn").addEventListener("click", () => $("#photo-file").click());
+  $("#photo-file").addEventListener("change", async (e) => {
+    const f = e.target.files[0], st = $("#photo-status"); st.classList.remove("err");
+    if (!f) return;
+    st.textContent = "Subiendo foto…";
+    try {
+      const up = await assets.upload(f);
+      await db.doc("site/profile").set({ photoId: up.id, updatedAt: Date.now() });
+      st.textContent = "Foto actualizada.";
+    } catch (err) { st.classList.add("err"); st.textContent = "No se pudo subir la foto. Usa una imagen JPG, PNG o WebP de menos de 20 MB."; }
+    e.target.value = "";
+  });
+
+  function applyAccess() {
+    $("#toggle-form").hidden = true;
+    if (readOnly) $("#form").hidden = true;
+    $("#file-label").hidden = !assets;
+    $("#photo-edit").hidden = !(canEdit && assets && db);
+    $("#todo").hidden = !canEdit;
+    renderShelf(); renderProjects(); renderSide();
+  }
+
+  (async () => {
+    if (!window.claude || !window.claude.use) {
+      // Modo local: datos de datos.js, solo lectura
+      if (LOCAL) { items = LOCAL.items.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); loaded = true; readOnly = true; localMode = true; applyAccess(); renderPhoto(LOCAL.photoId); return; }
+      dbMissing = true; applyAccess(); return;
+    }
+    [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if (!db) { dbMissing = true; applyAccess(); return; }
+    if (user) { const [id, ed, w] = await Promise.all([user.id(), user.canEdit(), user.can("data.write")]); me = id; isEditor = ed; canEdit = false; $("#mode-toggle").hidden = !ed; readOnly = w === false || (!id && w !== true); }
+    assets = await claude.use("assets");
+    applyAccess();
+    const onErr = () => { dbMissing = true; applyAccess(); };
+    db.collection("projects").orderBy("createdAt", "desc").limit(500).onSnapshot((s) => {
+      items = s.docs.map((d) => ({ id: d.id, ...d.data() })); loaded = true;
+      if (cur) cur = items.find((p) => p.id === cur.id) || cur;
+      renderShelf(); renderProjects();
+    }, onErr);
+    db.collection("comments").orderBy("createdAt", "asc").limit(1000).onSnapshot((s) => {
+      comments = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderProjects(); renderSide();
+    }, onErr);
+    db.doc("site/profile").onSnapshot((d) => renderPhoto(d.exists ? d.data().photoId : null), () => {});
+  })();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "nombre": "López Rengifo Portafolio",
+  "colores": {
+    "primario": "#0f8a6a",
+    "primario_2": "#2bb3a0",
+    "acento": "#e8a317",
+    "acento_2": "#e2622b",
+    "blanco": "#ffffff",
+    "negro": "#1c1f1e",
+    "gris_oscuro": "#5b625f",
+    "gris_claro": "#f3f6f4"
+  },
+  "tipografia": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "body": "'Inter Tight', 'Segoe UI', system-ui, sans-serif",
+    "mono": "'Courier New', monospace"
+  },
+  "descripcion": "Portafolio académico elegante con hero video, secciones de investigación, tesis y trayectoria docente"
+}
